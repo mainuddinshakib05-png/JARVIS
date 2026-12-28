@@ -2,21 +2,7 @@
 
 Talk to JARVIS by voice, like Iron Man. He listens and replies by voice.
 
-## Try it
-Open `index.html` in Chrome or Edge, allow the microphone, tap **Talk to JARVIS**, and just talk:
+Open the live site in Chrome or Edge, allow the microphone, tap **Talk**, and just speak —
+English, Bangla, or Banglish. Press Stop to end.
 
-- "Hello Jarvis, how are you?"
-- "Tell me a joke"
-- "I am feeling sad"
-- "Kemon acho?" / "একটা জোক বলো"
-- "Open YouTube" / "Weather in Dhaka"
-
-He replies aloud like the real JARVIS — "Good evening, Sir. All systems are online." —
-then listens again automatically. Press Stop to end the conversation.
-
-## Honest limit
-A website cannot open VS Code, Windows folders, or take screenshots.
-That needs a local Windows agent running on the laptop — planned as Phase 2.
-
-## GitHub Pages
-Upload `index.html` to a repository root, then Settings -> Pages -> deploy from `main`.
+Live: https://mainuddinshakib05-png.github.io/JARVIS/

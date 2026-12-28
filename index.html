@@ -5,431 +5,374 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
-<title>JARVIS</title>
+<title>J.A.R.V.I.S.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#02070d; --bg2:#04121f;
-    --cyan:#22d3ee; --cyan-bright:#a5f3fc; --cyan-dim:#0e7490;
-    --ink:#e0f7ff; --muted:#7fb3c8; --faint:#4a7d94;
-    --panel:rgba(6,32,48,.55); --panel2:rgba(8,47,68,.45);
-    --line:rgba(34,211,238,.28); --line-soft:rgba(34,211,238,.14);
-    --good:#34d399; --warn:#fbbf24; --bad:#fb7185;
-    --radius:18px;
+    --cyan:#22d3ee; --bright:#a5f3fc; --ice:#ecfeff; --deep:#0369a1;
+    --orange:#fb923c; --bad:#fb7185; --ink:#e0f7ff; --muted:#7fb3c8;
   }
   *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
+  html,body{margin:0;padding:0;height:100%;overflow:hidden;max-width:100vw}
   body{
-    min-height:100vh; color:var(--ink);
-    font-family:"Rajdhani","Segoe UI",system-ui,sans-serif; font-size:17px; line-height:1.45;
+    height:100dvh; overflow:hidden; color:var(--ink);
+    font-family:"Rajdhani","Segoe UI",system-ui,sans-serif;
     background:
-      radial-gradient(900px 600px at 50% -10%, rgba(14,116,144,.45), transparent 60%),
-      radial-gradient(700px 500px at 85% 110%, rgba(8,145,178,.22), transparent 60%),
-      radial-gradient(600px 500px at 8% 100%, rgba(12,74,110,.35), transparent 60%),
-      linear-gradient(180deg,var(--bg2),var(--bg) 55%);
-    background-attachment:fixed;
+      radial-gradient(1100px 750px at 50% 42%, rgba(14,116,144,.5), transparent 62%),
+      radial-gradient(700px 500px at 88% 112%, rgba(251,146,60,.10), transparent 60%),
+      radial-gradient(800px 600px at 6% 108%, rgba(8,145,178,.20), transparent 60%),
+      linear-gradient(180deg,#04121f,#010409 60%);
     padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
-    overflow-x:hidden;
   }
   body::before{
-    content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+    content:""; position:fixed; inset:0; pointer-events:none;
     background:
-      linear-gradient(rgba(34,211,238,.045) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(34,211,238,.045) 1px, transparent 1px);
-    background-size:56px 56px;
-    mask-image:radial-gradient(ellipse 90% 80% at 50% 40%, #000 30%, transparent 100%);
-    -webkit-mask-image:radial-gradient(ellipse 90% 80% at 50% 40%, #000 30%, transparent 100%);
+      linear-gradient(rgba(34,211,238,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(34,211,238,.05) 1px, transparent 1px);
+    background-size:54px 54px;
+    mask-image:radial-gradient(ellipse 92% 84% at 50% 44%, #000 25%, transparent 100%);
+    -webkit-mask-image:radial-gradient(ellipse 92% 84% at 50% 44%, #000 25%, transparent 100%);
   }
-  button,input,select{font:inherit}
-  button{cursor:pointer}
-  button:disabled{cursor:default;opacity:.45}
-  button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
-  .wrap{position:relative;z-index:1;max-width:1440px;margin:0 auto;padding:18px 20px 28px}
-
-  .topbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
-  .wordmark{font-family:"Orbitron",sans-serif;font-weight:900;font-size:22px;letter-spacing:.42em;color:var(--cyan-bright);text-shadow:0 0 18px rgba(34,211,238,.75)}
-  .wordmark small{display:block;font-size:9.5px;font-weight:500;letter-spacing:.34em;color:var(--faint);margin-top:2px;text-shadow:none}
-  .topbar .spacer{flex:1}
-  .pill{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border:1px solid var(--line-soft);border-radius:999px;background:var(--panel);font-size:14px;font-weight:600;letter-spacing:.06em;color:var(--muted);min-height:36px}
-  .dot{width:9px;height:9px;border-radius:50%;background:var(--faint);flex:none}
-  .dot.on{background:var(--good);box-shadow:0 0 10px var(--good)}
-  .dot.off{background:var(--bad);box-shadow:0 0 10px var(--bad)}
-  .dot.live{background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:blink 1s ease-in-out infinite}
-  @keyframes blink{50%{opacity:.35}}
-
-  .grid{display:grid;grid-template-columns:270px minmax(0,1fr) 380px;gap:16px;align-items:start}
-  .panel{background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);padding:16px;backdrop-filter:blur(6px)}
-  .panel h2{font-family:"Orbitron",sans-serif;font-size:12px;font-weight:700;letter-spacing:.3em;color:var(--cyan);margin:0 0 12px;text-transform:uppercase}
-  .panel + .panel{margin-top:16px}
-  .col{min-width:0}
-
-  .clock{font-family:"Orbitron",sans-serif;font-size:38px;font-weight:700;color:var(--cyan-bright);text-shadow:0 0 22px rgba(34,211,238,.55);line-height:1.05;letter-spacing:.04em}
-  .clock .sec{font-size:19px;color:var(--cyan)}
-  .dateline{color:var(--muted);font-weight:600;letter-spacing:.05em;margin-top:4px}
-  .statrows{margin-top:14px;display:grid;gap:8px}
-  .statrow{display:flex;justify-content:space-between;gap:10px;font-size:15.5px;border-top:1px dashed var(--line-soft);padding-top:8px}
-  .statrow span:first-child{color:var(--faint);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:13px;padding-top:2px}
-  .statrow span:last-child{font-weight:700;color:var(--ink);text-align:right}
-
-  .empty{color:var(--faint);font-size:15px;margin:0}
-  ul.plain{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-  .note{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line-soft);border-radius:12px;padding:9px 11px;background:var(--panel2)}
-  .note p{margin:0;flex:1;min-width:0;overflow-wrap:anywhere}
-  .note time{display:block;color:var(--faint);font-size:13px;font-weight:600}
-  .iconbtn{flex:none;width:36px;height:36px;border-radius:10px;border:1px solid var(--line-soft);background:transparent;color:var(--muted);display:grid;place-items:center}
-  .iconbtn:hover{color:var(--bad);border-color:var(--bad)}
-  .session-note{color:var(--faint);font-size:13.5px;margin:10px 0 0}
-
-  /* centre / orb */
-  .stage{text-align:center;padding:26px 18px 20px}
-  .greeting{font-family:"Orbitron",sans-serif;font-size:clamp(22px,3.4vw,34px);font-weight:700;letter-spacing:.08em;color:var(--ink);margin:0}
-  .greeting em{font-style:normal;color:var(--cyan-bright);text-shadow:0 0 18px rgba(34,211,238,.6)}
-  .subhint{color:var(--muted);margin:6px auto 0;font-weight:500;max-width:540px}
-
-  .orb-btn{
-    position:relative;display:block;margin:22px auto 6px;width:min(330px,80vw);aspect-ratio:1;
-    background:none;border:none;padding:0;border-radius:50%;
+  body::after{
+    content:""; position:fixed; inset:0; pointer-events:none;
+    background:radial-gradient(ellipse 120% 105% at 50% 45%, transparent 55%, rgba(0,0,0,.72) 100%);
   }
-  .orb{position:absolute;inset:0}
-  .orb svg{width:100%;height:100%;display:block;overflow:visible}
-  .ring{transform-origin:50% 50%}
-  .ring-a{animation:spin 26s linear infinite}
-  .ring-b{animation:spin-rev 18s linear infinite}
-  .ring-c{animation:spin 40s linear infinite}
+  #particles{position:fixed;top:0;left:0;width:100%;max-width:100vw;height:100%;pointer-events:none;opacity:.8}
+  button{font:inherit;cursor:pointer}
+  button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+
+  .corner{position:fixed;width:34px;height:34px;z-index:3;pointer-events:none;opacity:.75}
+  .corner::before,.corner::after{content:"";position:absolute;background:var(--cyan);box-shadow:0 0 8px rgba(34,211,238,.8)}
+  .corner::before{width:100%;height:2px}
+  .corner::after{width:2px;height:100%}
+  .c-tl{top:14px;left:14px}
+  .c-tr{top:14px;right:14px;transform:scaleX(-1)}
+  .c-bl{bottom:14px;left:14px;transform:scaleY(-1)}
+  .c-br{bottom:14px;right:14px;transform:scale(-1)}
+
+  header{
+    position:relative;z-index:4;display:flex;align-items:center;justify-content:space-between;
+    padding:22px 30px 0;
+  }
+  .wordmark{
+    font-family:"Orbitron",sans-serif;font-weight:900;font-size:19px;letter-spacing:.5em;
+    color:var(--bright);text-shadow:0 0 18px rgba(34,211,238,.85);margin:0;
+  }
+  .seg{display:inline-flex;border:1px solid rgba(34,211,238,.35);border-radius:999px;overflow:hidden;background:rgba(6,32,48,.55);backdrop-filter:blur(6px)}
+  .seg button{min-height:40px;padding:0 16px;background:transparent;border:none;color:var(--muted);font-weight:700;font-size:15px;letter-spacing:.05em}
+  .seg button[aria-pressed="true"]{background:rgba(14,116,144,.55);color:var(--bright);text-shadow:0 0 10px rgba(34,211,238,.8)}
+
+  main{
+    position:relative;z-index:2;height:calc(100dvh - 62px);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:0 16px 18px;
+  }
+
+  .orb-wrap{position:relative;width:min(64vmin,540px);aspect-ratio:1;flex:none}
+  #wave{position:absolute;inset:-12%;width:124%;height:124%;pointer-events:none}
+  .orb-btn{position:absolute;inset:0;background:none;border:none;padding:0;border-radius:50%}
+  .orb-btn svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 0 22px rgba(34,211,238,.45))}
+  .ring{transform-origin:200px 200px}
+  .ring-a{animation:spin 30s linear infinite}
+  .ring-b{animation:spin-rev 20s linear infinite}
+  .ring-c{animation:spin 55s linear infinite}
+  .ring-d{animation:spin-rev 42s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
   @keyframes spin-rev{to{transform:rotate(-360deg)}}
   .core{
-    position:absolute;inset:27%;border-radius:50%;
-    background:radial-gradient(circle at 50% 42%, #ecfeff 0%, #a5f3fc 22%, #22d3ee 52%, #0369a1 82%, rgba(3,105,161,.25) 100%);
-    box-shadow:0 0 46px rgba(34,211,238,.75),0 0 120px rgba(34,211,238,.4),inset 0 0 34px rgba(255,255,255,.55);
-    animation:breathe 3.6s ease-in-out infinite;
+    position:absolute;inset:29.5%;border-radius:50%;pointer-events:none;
+    background:radial-gradient(circle at 50% 40%, #ffffff 0%, var(--ice) 18%, var(--bright) 38%, var(--cyan) 62%, var(--deep) 88%, rgba(3,105,161,.2) 100%);
+    box-shadow:0 0 55px rgba(34,211,238,.85),0 0 150px rgba(34,211,238,.45),inset 0 0 38px rgba(255,255,255,.6);
+    animation:breathe 3.8s ease-in-out infinite;
   }
-  @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
-  .halo{position:absolute;inset:12%;border-radius:50%;border:1px solid rgba(34,211,238,.35);opacity:0;pointer-events:none}
-  body[data-state="listening"] .core{animation:pulse-fast .9s ease-in-out infinite;box-shadow:0 0 70px rgba(34,211,238,.95),0 0 160px rgba(34,211,238,.55),inset 0 0 40px rgba(255,255,255,.7)}
-  body[data-state="listening"] .halo{animation:ripple 1.6s ease-out infinite}
-  body[data-state="listening"] .ring-b{animation-duration:5s}
-  @keyframes pulse-fast{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
-  @keyframes ripple{0%{transform:scale(.72);opacity:.9}100%{transform:scale(1.28);opacity:0}}
-  body[data-state="thinking"] .ring-a{animation-duration:2.6s}
-  body[data-state="thinking"] .ring-b{animation-duration:1.8s}
-  body[data-state="thinking"] .core{animation:breathe 1.1s ease-in-out infinite}
-  body[data-state="speaking"] .core{animation:speak .55s ease-in-out infinite}
-  @keyframes speak{0%,100%{transform:scale(1)}30%{transform:scale(1.07)}60%{transform:scale(.985)}}
-
-  .state-label{font-family:"Orbitron",sans-serif;font-size:15px;font-weight:700;letter-spacing:.5em;text-indent:.5em;color:var(--cyan);margin:8px 0 0;text-shadow:0 0 14px rgba(34,211,238,.6)}
-  body[data-state="listening"] .state-label{color:var(--cyan-bright)}
-  .heard{min-height:28px;color:var(--cyan-bright);font-style:italic;font-size:18px;margin:4px auto 0;max-width:540px;overflow-wrap:anywhere}
-
-  .timerbar{
-    display:none;align-items:center;justify-content:center;gap:14px;margin:14px auto 0;max-width:420px;
-    border:1px solid var(--line);border-radius:999px;padding:8px 10px 8px 20px;background:rgba(14,116,144,.25);
+  .core::after{
+    content:"";position:absolute;inset:24%;border-radius:50%;
+    background:radial-gradient(circle at 50% 42%, #fff, rgba(165,243,252,.85) 55%, rgba(34,211,238,.25) 100%);
+    filter:blur(2px);
   }
-  .timerbar.show{display:flex}
-  .timerbar .t{font-family:"Orbitron",sans-serif;font-size:24px;font-weight:700;color:var(--cyan-bright);letter-spacing:.08em}
-  .timerbar button{min-height:38px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:700;padding:0 16px}
-  .timerbar button:hover{border-color:var(--bad);color:var(--bad)}
+  @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+  .halo{position:absolute;inset:16%;border-radius:50%;border:1px solid rgba(34,211,238,.5);opacity:0;pointer-events:none}
+  body[data-state="listening"] .core{animation:pulse .9s ease-in-out infinite;box-shadow:0 0 85px rgba(34,211,238,1),0 0 190px rgba(34,211,238,.6),inset 0 0 46px rgba(255,255,255,.75)}
+  body[data-state="listening"] .halo{animation:ripple 1.7s ease-out infinite}
+  body[data-state="listening"] .ring-b{animation-duration:6s}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.11)}}
+  @keyframes ripple{0%{transform:scale(.7);opacity:.95}100%{transform:scale(1.32);opacity:0}}
+  body[data-state="speaking"] .core{animation:speak .5s ease-in-out infinite}
+  body[data-state="speaking"] .ring-a{animation-duration:9s}
+  @keyframes speak{0%,100%{transform:scale(1)}30%{transform:scale(1.08)}60%{transform:scale(.985)}}
+  body[data-state="thinking"] .ring-a{animation-duration:2.4s}
+  body[data-state="thinking"] .ring-b{animation-duration:1.7s}
+  body[data-state="thinking"] .core{animation:breathe 1s ease-in-out infinite}
 
-  /* voice controls */
-  .controls{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+  .status{
+    font-family:"Orbitron",sans-serif;font-size:clamp(15px,2.6vmin,20px);font-weight:700;
+    letter-spacing:.62em;text-indent:.62em;color:var(--cyan);
+    text-shadow:0 0 16px rgba(34,211,238,.75);margin:26px 0 0;text-align:center;min-height:28px;
+  }
+  body[data-state="listening"] .status{color:var(--bright)}
+  .status::before,.status::after{content:"";display:inline-block;vertical-align:middle;width:44px;height:1px;margin:0 16px 4px;background:linear-gradient(90deg,transparent,var(--cyan))}
+  .status::after{background:linear-gradient(90deg,var(--cyan),transparent)}
+
+  .timer{
+    display:none;margin-top:14px;align-items:center;gap:14px;
+    border:1px solid rgba(251,146,60,.55);border-radius:999px;padding:6px 8px 6px 20px;
+    background:rgba(120,53,15,.22);box-shadow:0 0 22px rgba(251,146,60,.25);
+  }
+  .timer.show{display:inline-flex}
+  .timer .t{font-family:"Orbitron",sans-serif;font-size:22px;font-weight:700;color:#fed7aa;letter-spacing:.1em}
+  .timer button{min-height:36px;border-radius:999px;border:1px solid rgba(251,146,60,.6);background:transparent;color:#fed7aa;font-weight:700;padding:0 15px}
+
+  .mic-line{
+    display:none;margin:18px auto 0;max-width:520px;text-align:center;
+    color:#fde68a;font-size:17px;font-weight:600;line-height:1.4;
+  }
+  .mic-line.show{display:block}
+  .mic-line button{
+    display:inline-flex;align-items:center;gap:8px;margin-top:12px;min-height:50px;padding:0 26px;
+    border-radius:999px;border:1px solid var(--cyan);color:#03222e;font-weight:700;font-size:16.5px;
+    background:linear-gradient(180deg,#67e8f9,#22d3ee);box-shadow:0 0 26px rgba(34,211,238,.5);
+  }
+  .mic-line button[hidden]{display:none}
+
+  .controls{margin-top:30px;display:flex;justify-content:center;min-height:66px}
   .talk-btn{
-    display:inline-flex;align-items:center;justify-content:center;gap:11px;min-height:62px;padding:0 34px;border-radius:999px;
-    border:1px solid var(--cyan);color:#03222e;font-weight:700;font-size:20px;letter-spacing:.04em;
-    background:linear-gradient(180deg,#67e8f9,#22d3ee);box-shadow:0 0 30px rgba(34,211,238,.55);
+    display:inline-flex;align-items:center;gap:12px;min-height:66px;padding:0 44px;border-radius:999px;
+    border:1px solid var(--cyan);color:#03222e;font-weight:700;font-size:21px;letter-spacing:.05em;
+    background:linear-gradient(180deg,#a5f3fc,#22d3ee 70%);
+    box-shadow:0 0 38px rgba(34,211,238,.65),inset 0 1px 0 rgba(255,255,255,.8);
+    animation:btnGlow 2.6s ease-in-out infinite;
   }
-  .talk-btn:hover:not(:disabled){filter:brightness(1.08)}
+  @keyframes btnGlow{0%,100%{box-shadow:0 0 26px rgba(34,211,238,.5),inset 0 1px 0 rgba(255,255,255,.8)}50%{box-shadow:0 0 52px rgba(34,211,238,.85),inset 0 1px 0 rgba(255,255,255,.8)}}
+  .talk-btn:hover:not(:disabled){filter:brightness(1.09)}
+  .talk-btn:disabled{opacity:.55;animation:none}
+  .talk-btn[hidden]{display:none}
   .stop-btn{
-    display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:62px;padding:0 28px;border-radius:999px;
-    border:1px solid var(--bad);color:#fecdd3;font-weight:700;font-size:18px;letter-spacing:.04em;
-    background:rgba(159,18,57,.28);box-shadow:0 0 22px rgba(251,113,133,.3);
+    display:inline-flex;align-items:center;gap:10px;min-height:58px;padding:0 36px;border-radius:999px;
+    border:1px solid rgba(251,113,133,.75);color:#fecdd3;font-weight:700;font-size:18px;letter-spacing:.06em;
+    background:rgba(159,18,57,.30);box-shadow:0 0 24px rgba(251,113,133,.35);
   }
-  .stop-btn:hover:not(:disabled){background:rgba(159,18,57,.5)}
-  .controls-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
-  .toggle{
-    display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:999px;
-    border:1px solid var(--line-soft);background:var(--panel2);color:var(--muted);font-weight:700;letter-spacing:.03em;
-  }
-  .toggle[aria-pressed="true"]{color:var(--cyan-bright);border-color:var(--cyan);background:rgba(14,116,144,.35)}
-  .toggle .dot{width:8px;height:8px}
-  .seg{display:inline-flex;border:1px solid var(--line-soft);border-radius:999px;overflow:hidden;background:var(--panel2)}
-  .seg button{min-height:48px;padding:0 18px;background:transparent;border:none;color:var(--muted);font-weight:700}
-  .seg button[aria-pressed="true"]{background:rgba(14,116,144,.5);color:var(--cyan-bright)}
-  .mic-help{
-    margin:16px auto 0;max-width:560px;text-align:left;
-    border:1px solid rgba(251,191,36,.45);border-radius:16px;padding:16px 18px;
-    background:rgba(120,80,5,.14);
-  }
-  .mic-help[hidden]{display:none}
-  .mic-help-title{margin:0;font-family:"Orbitron",sans-serif;font-size:14px;font-weight:700;letter-spacing:.12em;color:var(--warn);text-transform:uppercase}
-  .mic-help-text{margin:8px 0 0;color:#fde68a;font-size:16.5px;font-weight:600}
-  .mic-help-steps{margin:10px 0 0;padding-left:22px;color:var(--ink);font-size:16px}
-  .mic-help-steps li{margin:4px 0}
-  .mic-help-steps:empty{display:none}
-  .allow-btn{
-    display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;
-    margin-top:14px;padding:0 26px;border-radius:999px;border:1px solid var(--cyan);
-    color:#03222e;font-weight:700;font-size:17px;letter-spacing:.03em;
-    background:linear-gradient(180deg,#67e8f9,#22d3ee);box-shadow:0 0 24px rgba(34,211,238,.45);
-  }
-  .allow-btn:hover:not(:disabled){filter:brightness(1.08)}
-  .allow-btn[hidden]{display:none}
+  .stop-btn:hover{background:rgba(159,18,57,.55)}
+  .stop-btn[hidden]{display:none}
 
-  /* small typed fallback */
-  .fallback{max-width:520px;margin:22px auto 0}
-  .fallback p{color:var(--faint);font-size:14px;font-weight:600;letter-spacing:.04em;margin:0 0 8px}
-  .fallback-row{display:flex;gap:8px}
-  .fallback-row input{
-    flex:1;min-width:0;min-height:46px;border-radius:999px;border:1px solid var(--line-soft);
-    background:rgba(2,20,32,.75);color:var(--ink);padding:0 18px;font-size:16px;
-  }
-  .fallback-row input::placeholder{color:var(--faint)}
-  .send-btn{
-    flex:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);
-    background:rgba(14,116,144,.4);color:var(--cyan-bright);display:grid;place-items:center;
-  }
-  .send-btn:hover{background:rgba(14,116,144,.7)}
-
-  /* transcript */
-  .transcript-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
-  .transcript-head h2{margin:0}
-  .clear-btn{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line-soft);background:transparent;color:var(--muted);font-weight:700}
-  .clear-btn:hover{color:var(--bad);border-color:var(--bad)}
-  .transcript{margin-top:14px;display:grid;gap:10px;max-height:660px;overflow-y:auto;padding-right:4px;scrollbar-width:thin;scrollbar-color:var(--cyan-dim) transparent}
-  .msg{max-width:92%;padding:10px 14px;border-radius:16px;overflow-wrap:anywhere}
-  .msg .who{display:block;font-family:"Orbitron",sans-serif;font-size:10px;font-weight:700;letter-spacing:.28em;margin-bottom:3px}
-  .msg p{margin:0}
-  .msg ul{margin:6px 0 2px;padding-left:19px}
-  .msg li{margin:2px 0}
-  .msg.jarvis{justify-self:start;background:rgba(14,116,144,.28);border:1px solid var(--line-soft);border-bottom-left-radius:5px}
-  .msg.jarvis .who{color:var(--cyan)}
-  .msg.user{justify-self:end;background:rgba(34,211,238,.14);border:1px solid var(--line);border-bottom-right-radius:5px;text-align:left}
-  .msg.user .who{color:var(--cyan-bright)}
-  .msg .open-link{
-    display:inline-flex;align-items:center;gap:6px;margin-top:9px;min-height:40px;padding:0 16px;border-radius:999px;
-    border:1px solid var(--cyan);color:var(--cyan-bright);text-decoration:none;font-weight:700;background:rgba(14,116,144,.35);
-  }
-  .msg .open-link:hover{background:rgba(14,116,144,.65)}
-
-  .honesty{margin-top:16px;border:1px dashed rgba(251,191,36,.4);border-radius:var(--radius);padding:14px 18px;background:rgba(120,80,5,.12);color:#fde68a;font-size:15.5px}
-  .honesty strong{font-family:"Orbitron",sans-serif;font-size:11.5px;letter-spacing:.26em;display:block;margin-bottom:4px;color:var(--warn)}
-  .honesty p{margin:0}
-
-  footer{margin-top:18px;text-align:center;color:var(--faint);font-size:14px;font-weight:600;letter-spacing:.1em}
-
-  @media (max-width:1100px){
-    .grid{grid-template-columns:250px minmax(0,1fr)}
-    .col-right{grid-column:1 / -1}
-    .transcript{max-height:440px}
-  }
-  @media (max-width:720px){
-    .wrap{padding:14px 12px 24px}
-    .grid{grid-template-columns:minmax(0,1fr)}
-    .col-centre{order:-1}
-    .stage{padding:20px 12px 16px}
-    .clock{font-size:34px}
-    .controls{gap:8px}
-    .talk-btn{flex:1 1 100%}
-    .stop-btn{flex:1 1 100%}
-    .toggle,.seg{flex:1 1 auto;justify-content:center}
-    .seg button{flex:1}
+  @media (max-width:560px){
+    header{padding:18px 20px 0}
+    .wordmark{font-size:15px;letter-spacing:.38em}
+    .seg button{min-height:38px;padding:0 13px;font-size:14px}
+    .orb-wrap{width:min(74vw,50dvh)}
+    .status{margin-top:20px}
+    .status::before,.status::after{width:26px;margin:0 10px 4px}
+    .controls{margin-top:24px;width:100%}
+    .talk-btn{width:min(100%,360px);justify-content:center}
+    .corner{width:24px;height:24px}
   }
   @media (prefers-reduced-motion:reduce){
-    .ring-a,.ring-b,.ring-c,.core,.halo{animation:none !important}
+    .ring-a,.ring-b,.ring-c,.ring-d,.core,.halo,.talk-btn{animation:none !important}
   }
 </style>
 </head>
 <body data-state="ready">
-<div class="wrap">
+<canvas id="particles" aria-hidden="true"></canvas>
+<div class="corner c-tl" aria-hidden="true"></div>
+<div class="corner c-tr" aria-hidden="true"></div>
+<div class="corner c-bl" aria-hidden="true"></div>
+<div class="corner c-br" aria-hidden="true"></div>
 
-  <header class="topbar">
-    <div class="wordmark">JARVIS<small>JUST A RATHER VERY INTELLIGENT SYSTEM</small></div>
-    <div class="spacer"></div>
-    <span class="pill"><span class="dot" id="netDot"></span><span id="netText">Checking…</span></span>
-    <span class="pill"><span class="dot" id="micDot"></span><span id="micText">Mic: checking…</span></span>
-  </header>
+<header>
+  <h1 class="wordmark">J.A.R.V.I.S.</h1>
+  <div class="seg" role="group" aria-label="Language">
+    <button type="button" id="langEn" aria-pressed="true">EN</button>
+    <button type="button" id="langBn" aria-pressed="false">বাংলা</button>
+  </div>
+</header>
 
-  <div class="grid">
-
-    <!-- left: clock + status + notes -->
-    <div class="col col-left">
-      <section class="panel" aria-label="Clock and status">
-        <div class="clock"><span id="clockTime">--:--</span><span class="sec" id="clockSec"> --</span></div>
-        <div class="dateline" id="dateLine">—</div>
-        <div class="statrows">
-          <div class="statrow"><span>Connection</span><span id="statNet">—</span></div>
-          <div class="statrow"><span>Microphone</span><span id="statMic">—</span></div>
-          <div class="statrow"><span>Battery</span><span id="statBattery">—</span></div>
-          <div class="statrow"><span>Conversation</span><span id="statConv">Off</span></div>
-          <div class="statrow"><span>Turns</span><span id="statCount">0</span></div>
-        </div>
-      </section>
-
-      <section class="panel" aria-label="Notes">
-        <h2>Notes</h2>
-        <div id="notesBox"><p class="empty">No notes yet. Tell me “note buy milk”, Sir.</p></div>
-        <p class="session-note">Saved in this browser.</p>
-      </section>
-    </div>
-
-    <!-- centre: voice conversation -->
-    <div class="col col-centre">
-      <section class="panel stage" aria-label="Talk to JARVIS">
-        <h1 class="greeting" id="greeting">Good day, <em>Sir.</em></h1>
-        <p class="subhint">Tap <b>Talk to JARVIS</b> and just speak — no commands needed. I will listen, reply by voice, then listen again.</p>
-
-        <button class="orb-btn" id="orbBtn" type="button" aria-label="Tap to talk to JARVIS">
-          <span class="orb" aria-hidden="true">
-            <span class="halo"></span>
-            <svg viewBox="0 0 200 200" fill="none">
-              <g class="ring ring-c">
-                <circle cx="100" cy="100" r="97" stroke="rgba(34,211,238,.22)" stroke-width="1" stroke-dasharray="2 7"/>
-              </g>
-              <g class="ring ring-a">
-                <circle cx="100" cy="100" r="88" stroke="#22d3ee" stroke-width="3" stroke-linecap="round"
-                        stroke-dasharray="120 60 40 60 90 183" opacity=".9"/>
-                <circle cx="100" cy="100" r="79" stroke="rgba(103,232,249,.5)" stroke-width="1.5"
-                        stroke-dasharray="10 14"/>
-              </g>
-              <g class="ring ring-b">
-                <circle cx="100" cy="100" r="69" stroke="#67e8f9" stroke-width="5" stroke-linecap="round"
-                        stroke-dasharray="46 30 120 30 46 161" opacity=".85"/>
-                <circle cx="100" cy="100" r="60" stroke="rgba(34,211,238,.45)" stroke-width="1"
-                        stroke-dasharray="3 9"/>
-              </g>
-            </svg>
-            <span class="core"></span>
-          </span>
-        </button>
-
-        <p class="state-label" id="stateLabel" role="status" aria-live="polite">READY</p>
-        <p class="heard" id="heardLine"></p>
-
-        <div class="timerbar" id="timerBar">
-          <span class="t" id="timerText">0:00</span>
-          <button type="button" id="timerCancel">Cancel timer</button>
-        </div>
-
-        <div class="controls">
-          <button class="talk-btn" id="talkBtn" type="button">
-            <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg>
-            <span id="talkBtnText">Talk to JARVIS</span>
-          </button>
-          <button class="stop-btn" id="stopBtn" type="button" disabled>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
-            Stop
-          </button>
-        </div>
-
-        <div class="controls-row">
-          <button class="toggle" id="voiceToggle" type="button" aria-pressed="true">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
-            Voice <span class="dot on" id="voiceDot"></span>
-          </button>
-          <div class="seg" role="group" aria-label="Listening language">
-            <button type="button" id="langEn" aria-pressed="true">EN</button>
-            <button type="button" id="langBn" aria-pressed="false">বাংলা</button>
-          </div>
-        </div>
-
-        <div class="mic-help" id="micHelp" hidden role="alert">
-          <p class="mic-help-title" id="micHelpTitle"></p>
-          <p class="mic-help-text" id="micHelpText"></p>
-          <ol class="mic-help-steps" id="micHelpSteps"></ol>
-          <button class="allow-btn" id="allowMicBtn" type="button">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg>
-            <span id="allowMicBtnText">Allow microphone</span>
-          </button>
-        </div>
-
-        <form class="fallback" id="fallbackForm">
-          <p>Prefer typing? Type here and I will reply:</p>
-          <div class="fallback-row">
-            <input id="fallbackInput" type="text" autocomplete="off" placeholder="Type and I will reply…" aria-label="Type a message" />
-            <button class="send-btn" type="submit" aria-label="Send message">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
-            </button>
-          </div>
-        </form>
-      </section>
-
-      <div class="honesty">
-        <strong>One honest limit</strong>
-        <p>Talking works right here in Chrome or Edge. Opening VS Code or Windows folders needs the small local Windows agent — Phase 2.</p>
-      </div>
-    </div>
-
-    <!-- right: conversation transcript -->
-    <div class="col col-right">
-      <section class="panel" aria-label="Conversation">
-        <div class="transcript-head">
-          <h2>Conversation</h2>
-          <button class="clear-btn" id="clearBtn" type="button">Clear</button>
-        </div>
-        <div class="transcript" id="transcript" aria-live="polite"></div>
-      </section>
-    </div>
+<main>
+  <div class="orb-wrap">
+    <canvas id="wave" aria-hidden="true"></canvas>
+    <button class="orb-btn" id="orbBtn" type="button" aria-label="Talk to JARVIS">
+      <svg viewBox="0 0 400 400" fill="none" aria-hidden="true">
+        <g class="ring ring-c" id="ticksOuter"></g>
+        <g class="ring ring-a">
+          <circle cx="200" cy="200" r="178" stroke="#22d3ee" stroke-width="5" stroke-linecap="round"
+                  stroke-dasharray="210 90 70 90 160 498" opacity=".95"/>
+          <circle cx="200" cy="200" r="164" stroke="rgba(103,232,249,.55)" stroke-width="2" stroke-dasharray="14 18"/>
+          <circle cx="200" cy="22" r="5" fill="#fb923c"/>
+        </g>
+        <g class="ring ring-d" id="ticksMid"></g>
+        <g class="ring ring-b">
+          <circle cx="200" cy="200" r="138" stroke="#67e8f9" stroke-width="8" stroke-linecap="round"
+                  stroke-dasharray="80 46 215 46 80 400" opacity=".9"/>
+          <circle cx="200" cy="200" r="122" stroke="rgba(34,211,238,.5)" stroke-width="1.6" stroke-dasharray="4 12"/>
+        </g>
+        <circle cx="200" cy="200" r="104" stroke="rgba(165,243,252,.4)" stroke-width="1.4"/>
+      </svg>
+      <span class="halo" aria-hidden="true"></span>
+      <span class="core" aria-hidden="true"></span>
+    </button>
   </div>
 
-  <footer>AT YOUR SERVICE, SIR</footer>
-</div>
+  <p class="status" id="status" role="status" aria-live="polite">READY</p>
+
+  <div class="timer" id="timerBar">
+    <span class="t" id="timerText">0:00</span>
+    <button type="button" id="timerCancel">Cancel</button>
+  </div>
+
+  <div class="mic-line" id="micLine" role="alert">
+    <span id="micLineText"></span><br>
+    <button type="button" id="allowBtn">Allow microphone</button>
+  </div>
+
+  <div class="controls">
+    <button class="talk-btn" id="talkBtn" type="button">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg>
+      <span id="talkText">Talk to JARVIS</span>
+    </button>
+    <button class="stop-btn" id="stopBtn" type="button" hidden>
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+      Stop
+    </button>
+  </div>
+</main>
 
 <script>
 (function(){
   "use strict";
   var $ = function(id){ return document.getElementById(id); };
   function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------------- state ---------------- */
-  var lang = "en-US";            // recognition language: en-US | bn-BD
-  var voiceOn = true;
-  var convOn = false;            // voice conversation running
-  var convSession = 0;           // invalidates async replies after Stop
-  var isListening = false;
-  var isSpeaking = false;
-  var activeRec = null;          // {rec, final, error, stopped}
-  var silenceCount = 0;
-  var turns = 0;
-  var speakRate = 0.96;          // calm JARVIS pace
-  var lastReply = "";
-  var awaitingSearch = null;     // query waiting for yes/no
-  var pendingQA = null;          // riddle/quiz waiting for an answer
+  /* ---------- HUD decoration: tick rings, particles, waveform ---------- */
+  function ticks(id, radius, count, len, width, color, everyLong, longLen){
+    var g = $(id), NS = "http://www.w3.org/2000/svg";
+    for(var i=0;i<count;i++){
+      var a = (i/count)*Math.PI*2, long = everyLong && i%everyLong===0;
+      var r1 = radius, r2 = radius - (long ? longLen : len);
+      var line = document.createElementNS(NS,"line");
+      line.setAttribute("x1", 200 + Math.cos(a)*r1); line.setAttribute("y1", 200 + Math.sin(a)*r1);
+      line.setAttribute("x2", 200 + Math.cos(a)*r2); line.setAttribute("y2", 200 + Math.sin(a)*r2);
+      line.setAttribute("stroke", long ? "#fb923c" : color);
+      line.setAttribute("stroke-width", long ? width+0.8 : width);
+      line.setAttribute("opacity", long ? ".9" : ".65");
+      g.appendChild(line);
+    }
+  }
+  ticks("ticksOuter", 196, 120, 7, 1.4, "#22d3ee", 10, 15);
+  ticks("ticksMid", 152, 72, 6, 1.3, "#67e8f9", 0, 0);
+
+  var state = "ready";
+  var pCanvas = $("particles"), pCtx = pCanvas.getContext("2d"), parts = [];
+  function sizeParticles(){
+    pCanvas.width = document.documentElement.clientWidth; pCanvas.height = document.documentElement.clientHeight;
+    parts = [];
+    var n = Math.min(90, Math.floor(window.innerWidth/14));
+    for(var i=0;i<n;i++) parts.push({
+      x:Math.random()*pCanvas.width, y:Math.random()*pCanvas.height,
+      r:Math.random()*1.8+0.4, s:Math.random()*0.35+0.08,
+      drift:(Math.random()-0.5)*0.25, tw:Math.random()*Math.PI*2,
+      orange:Math.random()<0.08
+    });
+  }
+  sizeParticles();
+  window.addEventListener("resize", sizeParticles);
+
+  var wCanvas = $("wave"), wCtx = wCanvas.getContext("2d");
+  function drawWave(t){
+    var box = wCanvas.getBoundingClientRect();
+    var size = Math.max(200, Math.round(box.width));
+    if(wCanvas.width !== size){ wCanvas.width = size; wCanvas.height = size; }
+    var c = size/2, base = size*0.395;
+    var amp = state==="listening" ? size*0.045 : state==="speaking" ? size*0.04 :
+              state==="thinking" ? size*0.022 : size*0.010;
+    wCtx.clearRect(0,0,size,size);
+    var bars = 96;
+    for(var i=0;i<bars;i++){
+      var a = (i/bars)*Math.PI*2;
+      var v = Math.abs(Math.sin(a*3 + t*0.004) * 0.55 + Math.sin(a*7 - t*0.006) * 0.45);
+      if(state==="ready") v *= 0.45 + 0.25*Math.sin(t*0.0012);
+      var len = 3 + v*amp;
+      wCtx.beginPath();
+      wCtx.moveTo(c + Math.cos(a)*base, c + Math.sin(a)*base);
+      wCtx.lineTo(c + Math.cos(a)*(base+len), c + Math.sin(a)*(base+len));
+      wCtx.strokeStyle = i%24===0 ? "rgba(251,146,60,.9)" : "rgba(103,232,249," + (0.35+v*0.6) + ")";
+      wCtx.lineWidth = Math.max(2, size*0.006);
+      wCtx.lineCap = "round";
+      wCtx.stroke();
+    }
+  }
+  function frame(t){
+    pCtx.clearRect(0,0,pCanvas.width,pCanvas.height);
+    for(var i=0;i<parts.length;i++){
+      var p = parts[i];
+      p.y -= p.s; p.x += p.drift; p.tw += 0.03;
+      if(p.y < -4){ p.y = pCanvas.height+4; p.x = Math.random()*pCanvas.width; }
+      if(p.x < -4) p.x = pCanvas.width+4;
+      if(p.x > pCanvas.width+4) p.x = -4;
+      var alpha = 0.25 + 0.55*Math.abs(Math.sin(p.tw));
+      pCtx.beginPath();
+      pCtx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      pCtx.fillStyle = p.orange ? "rgba(251,146,60,"+alpha+")" : "rgba(103,232,249,"+alpha+")";
+      pCtx.fill();
+    }
+    drawWave(t || 0);
+    if(!reduced) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  /* ---------- state ---------- */
+  var lang = "en-US", convOn = false, convSession = 0;
+  var isListening = false, isSpeaking = false, activeRec = null;
+  var silenceCount = 0, netErrCount = 0, micRequesting = false;
+  var speakRate = 0.96, lastReply = "";
+  var awaitingSearch = null, pendingQA = null;
   var timerId = null, timerEnd = 0;
 
-  var notes = [];
-  var userName = "";
+  var notes = [], userName = "";
   try{
-    var savedNotes = JSON.parse(localStorage.getItem("jarvis-notes") || "[]");
-    if(Array.isArray(savedNotes)) notes = savedNotes.filter(function(n){ return n && n.text; });
+    var sn = JSON.parse(localStorage.getItem("jarvis-notes") || "[]");
+    if(Array.isArray(sn)) notes = sn.filter(function(n){ return n && n.text; });
     userName = localStorage.getItem("jarvis-name") || "";
   }catch(e){ notes = []; }
   function saveNotes(){ try{ localStorage.setItem("jarvis-notes", JSON.stringify(notes)); }catch(e){} }
   function saveName(){ try{ localStorage.setItem("jarvis-name", userName); }catch(e){} }
 
-  var SITES = [
-    {name:"Facebook",  url:"https://www.facebook.com",        keys:["facebook","ফেসবুক"]},
-    {name:"YouTube",   url:"https://www.youtube.com",         keys:["youtube","ইউটিউব","you tube"]},
-    {name:"Google",    url:"https://www.google.com",          keys:["google","গুগল"]},
-    {name:"Gmail",     url:"https://mail.google.com",         keys:["gmail","জিমেইল","email","ইমেইল"]},
-    {name:"GitHub",    url:"https://github.com",              keys:["github","গিটহাব","git hub"]},
-    {name:"WhatsApp",  url:"https://web.whatsapp.com",        keys:["whatsapp","হোয়াটসঅ্যাপ","whats app"]},
-    {name:"Instagram", url:"https://www.instagram.com",       keys:["instagram","ইনস্টাগ্রাম"]},
-    {name:"ChatGPT",   url:"https://chatgpt.com",             keys:["chatgpt","chat gpt","চ্যাটজিপিটি"]},
-    {name:"Messenger", url:"https://www.messenger.com",       keys:["messenger","মেসেঞ্জার"]},
-    {name:"Google Maps",url:"https://maps.google.com",        keys:["google maps","maps","ম্যাপ"]},
-    {name:"Google Drive",url:"https://drive.google.com",      keys:["google drive","drive","ড্রাইভ"]},
-    {name:"LinkedIn",  url:"https://www.linkedin.com",        keys:["linkedin","লিংকডইন"]},
-    {name:"Netflix",   url:"https://www.netflix.com",         keys:["netflix","নেটফ্লিক্স"]},
-    {name:"Spotify",   url:"https://open.spotify.com",        keys:["spotify","স্পটিফাই"]}
-  ];
+  var STATUS = {ready:"READY", listening:"LISTENING", speaking:"SPEAKING", thinking:"READY"};
+  function setState(s){
+    state = s;
+    document.body.setAttribute("data-state", s);
+    $("status").textContent = STATUS[s] || "READY";
+  }
+  function greetingWord(){
+    var h = new Date().getHours();
+    if(h < 5) return "Working late";
+    if(h < 12) return "Good morning";
+    if(h < 17) return "Good afternoon";
+    if(h < 21) return "Good evening";
+    return "Good night";
+  }
 
+  var SITES = [
+    {name:"Facebook",url:"https://www.facebook.com",keys:["facebook","ফেসবুক"]},
+    {name:"YouTube",url:"https://www.youtube.com",keys:["youtube","ইউটিউব","you tube"]},
+    {name:"Google",url:"https://www.google.com",keys:["google","গুগল"]},
+    {name:"Gmail",url:"https://mail.google.com",keys:["gmail","জিমেইল","email","ইমেইল"]},
+    {name:"GitHub",url:"https://github.com",keys:["github","গিটহাব","git hub"]},
+    {name:"WhatsApp",url:"https://web.whatsapp.com",keys:["whatsapp","হোয়াটসঅ্যাপ","whats app"]},
+    {name:"Instagram",url:"https://www.instagram.com",keys:["instagram","ইনস্টাগ্রাম"]},
+    {name:"ChatGPT",url:"https://chatgpt.com",keys:["chatgpt","chat gpt","চ্যাটজিপিটি"]},
+    {name:"Messenger",url:"https://www.messenger.com",keys:["messenger","মেসেঞ্জার"]},
+    {name:"Google Maps",url:"https://maps.google.com",keys:["google maps","maps","ম্যাপ"]},
+    {name:"Google Drive",url:"https://drive.google.com",keys:["google drive","drive","ড্রাইভ"]},
+    {name:"LinkedIn",url:"https://www.linkedin.com",keys:["linkedin","লিংকডইন"]},
+    {name:"Netflix",url:"https://www.netflix.com",keys:["netflix","নেটফ্লিক্স"]},
+    {name:"Spotify",url:"https://open.spotify.com",keys:["spotify","স্পটিফাই"]}
+  ];
   var JOKES = [
     "I would tell you a joke about UDP, Sir, but you might not get it — and I would never know.",
     "Why do programmers prefer dark mode, Sir? Because light attracts bugs.",
     "There are only ten types of people, Sir: those who understand binary, and those who do not.",
     "Why did the computer catch a cold? It left its Windows open, Sir.",
-    "I asked the cloud for a joke, Sir. It said it was feeling a little under the weather.",
     "My humour is fully operational, Sir. The audience remains the weak link."
   ];
   var JOKES_BN = [
@@ -437,7 +380,7 @@
     "স্যার, প্রোগ্রামাররা ডার্ক মোড পছন্দ করে কেন? কারণ আলোতে বাগ আসে।"
   ];
   var STORIES = [
-    "There was a small lighthouse by the sea, Sir, whose light had guided ships for fifty years. One stormy night the lamp went out, and a little cat sat in the window with a lantern, keeping watch until dawn. The ships came home safely — and the lighthouse keeper never told anyone who had really saved them.",
+    "There was a small lighthouse by the sea, Sir, whose light had guided ships for fifty years. One stormy night the lamp went out, and a little cat sat in the window with a lantern, keeping watch until dawn. The ships came home safely — and the keeper never told anyone who had really saved them.",
     "A boy in Dhaka flew a red kite from his rooftop every afternoon, Sir. One day the string broke and the kite sailed away over the city. A week later it returned, caught on his antenna, carrying a note from a girl across the river: nice kite. Some things, Sir, find their way back.",
     "An old tea-seller near the university kept one cup aside every morning, Sir, for a student who had once paid him with a smile when he had no money. Years later that student returned as a teacher, and the first lesson he taught was that kindness is never wasted."
   ];
@@ -454,137 +397,34 @@
     "Write the key formulas from memory, Sir, then check them. Recall is stronger than re-reading."
   ];
   var RIDDLES = [
-    {q:"I speak without a mouth and hear without ears. I have no body, but I come alive with wind. What am I, Sir?",
-     answers:["echo"], hint:"You hear me in the mountains, Sir.", reveal:"An echo, Sir."},
-    {q:"What has many keys, Sir, but cannot open a single lock?",
-     answers:["piano","keyboard"], hint:"It makes music, Sir.", reveal:"A piano, Sir."},
-    {q:"What gets wetter the more it dries, Sir?",
-     answers:["towel"], hint:"You will find it in the bathroom, Sir.", reveal:"A towel, Sir."},
-    {q:"What has a face and two hands, Sir, but no arms and no legs?",
-     answers:["clock","watch"], hint:"It is watching the time even now, Sir.", reveal:"A clock, Sir."},
-    {q:"I am tall when I am young and short when I am old, Sir. What am I?",
-     answers:["candle"], hint:"I melt as I work, Sir.", reveal:"A candle, Sir."},
-    {q:"What runs but never walks, has a mouth but never talks, and a bed but never sleeps, Sir?",
-     answers:["river"], hint:"Bangladesh has many beautiful ones, Sir.", reveal:"A river, Sir."}
+    {q:"I speak without a mouth and hear without ears. I have no body, but I come alive with wind. What am I, Sir?",answers:["echo"],hint:"You hear me in the mountains, Sir.",reveal:"An echo, Sir."},
+    {q:"What has many keys, Sir, but cannot open a single lock?",answers:["piano","keyboard"],hint:"It makes music, Sir.",reveal:"A piano, Sir."},
+    {q:"What gets wetter the more it dries, Sir?",answers:["towel"],hint:"You will find it in the bathroom, Sir.",reveal:"A towel, Sir."},
+    {q:"What has a face and two hands, Sir, but no arms and no legs?",answers:["clock","watch"],hint:"It is watching the time even now, Sir.",reveal:"A clock, Sir."},
+    {q:"I am tall when I am young and short when I am old, Sir. What am I?",answers:["candle"],hint:"I melt as I work, Sir.",reveal:"A candle, Sir."},
+    {q:"What runs but never walks, has a mouth but never talks, and a bed but never sleeps, Sir?",answers:["river"],hint:"Bangladesh has many beautiful ones, Sir.",reveal:"A river, Sir."}
   ];
   var QUIZ = [
-    {q:"Quick quiz, Sir. What is the capital city of Bangladesh?",
-     answers:["dhaka","ঢাকা"], hint:"You may know it rather well, Sir.", reveal:"Dhaka, Sir."},
-    {q:"How many days are there in a leap year, Sir?",
-     answers:["366","three hundred sixty six","three hundred and sixty six"], hint:"One more than usual, Sir.", reveal:"Three hundred and sixty-six, Sir."},
-    {q:"What is the chemical symbol for water, Sir?",
-     answers:["h2o","h 2 o"], hint:"Two of one, one of the other, Sir.", reveal:"H2O, Sir."},
-    {q:"Which is the largest planet in our solar system, Sir?",
-     answers:["jupiter"], hint:"It is named after a Roman god, Sir.", reveal:"Jupiter, Sir."},
-    {q:"Who wrote Amar Shonar Bangla, Sir?",
-     answers:["rabindranath","tagore","রবীন্দ্রনাথ"], hint:"He also won a Nobel Prize, Sir.", reveal:"Rabindranath Tagore, Sir."}
+    {q:"Quick quiz, Sir. What is the capital city of Bangladesh?",answers:["dhaka","ঢাকা"],hint:"You may know it rather well, Sir.",reveal:"Dhaka, Sir."},
+    {q:"How many days are there in a leap year, Sir?",answers:["366","three hundred sixty six","three hundred and sixty six"],hint:"One more than usual, Sir.",reveal:"Three hundred and sixty-six, Sir."},
+    {q:"What is the chemical symbol for water, Sir?",answers:["h2o","h 2 o"],hint:"Two of one, one of the other, Sir.",reveal:"H2O, Sir."},
+    {q:"Which is the largest planet in our solar system, Sir?",answers:["jupiter"],hint:"It is named after a Roman god, Sir.",reveal:"Jupiter, Sir."},
+    {q:"Who wrote Amar Shonar Bangla, Sir?",answers:["rabindranath","tagore","রবীন্দ্রনাথ"],hint:"He also won a Nobel Prize, Sir.",reveal:"Rabindranath Tagore, Sir."}
   ];
   var riddleIdx = Math.floor(Math.random()*RIDDLES.length);
   var quizIdx = Math.floor(Math.random()*QUIZ.length);
 
-  /* ---------------- orb state ---------------- */
-  var STATE_TEXT = {ready:"READY", listening:"LISTENING", thinking:"THINKING", speaking:"SPEAKING"};
-  function setState(s){
-    document.body.setAttribute("data-state", s);
-    $("stateLabel").textContent = STATE_TEXT[s] || "READY";
-  }
-
-  /* ---------------- clock ---------------- */
-  function pad(n){ return (n<10?"0":"")+n; }
-  function tickClock(){
-    var d = new Date();
-    var h = d.getHours(), h12 = h%12; if(h12===0) h12 = 12;
-    $("clockTime").textContent = h12 + ":" + pad(d.getMinutes());
-    $("clockSec").textContent = " " + pad(d.getSeconds()) + " " + (h<12?"AM":"PM");
-    $("dateLine").textContent = d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
-  }
-  tickClock(); setInterval(tickClock, 1000);
-
-  function greetingWord(){
-    var h = new Date().getHours();
-    if(h < 5)  return "Working late";
-    if(h < 12) return "Good morning";
-    if(h < 17) return "Good afternoon";
-    if(h < 21) return "Good evening";
-    return "Good night";
-  }
-  $("greeting").innerHTML = "";
-  $("greeting").appendChild(document.createTextNode(greetingWord() + ", "));
-  var em = document.createElement("em"); em.textContent = "Sir.";
-  $("greeting").appendChild(em);
-
-  /* ---------------- status: network / battery ---------------- */
-  function updateNet(){
-    var on = navigator.onLine;
-    $("netDot").className = "dot " + (on ? "on" : "off");
-    $("netText").textContent = on ? "Online" : "Offline";
-    $("statNet").textContent = on ? "Online" : "Offline";
-  }
-  window.addEventListener("online", updateNet);
-  window.addEventListener("offline", updateNet);
-  updateNet();
-
-  if(navigator.getBattery){
-    navigator.getBattery().then(function(b){
-      function upd(){
-        $("statBattery").textContent = Math.round(b.level*100) + "%" + (b.charging ? " · charging" : "");
-      }
-      upd();
-      b.addEventListener("levelchange", upd);
-      b.addEventListener("chargingchange", upd);
-    }).catch(function(){ $("statBattery").textContent = "Not shared by browser"; });
-  } else {
-    $("statBattery").textContent = "Not shared by browser";
-  }
-
-  /* ---------------- transcript ---------------- */
-  function addMsg(who, text, opts){
-    opts = opts || {};
-    var box = $("transcript");
-    var div = document.createElement("div");
-    div.className = "msg " + who;
-    var label = document.createElement("span");
-    label.className = "who";
-    label.textContent = who === "user" ? "YOU" : "JARVIS";
-    div.appendChild(label);
-    if(opts.html){
-      var holder = document.createElement("div");
-      holder.innerHTML = opts.html;
-      div.appendChild(holder);
-    } else {
-      var p = document.createElement("p");
-      p.textContent = text;
-      div.appendChild(p);
-    }
-    if(opts.link){
-      var a = document.createElement("a");
-      a.className = "open-link";
-      a.href = opts.link.url;
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
-      a.textContent = opts.link.label + " ↗";
-      div.appendChild(a);
-    }
-    box.appendChild(div);
-    box.scrollTop = box.scrollHeight;
-    return div;
-  }
-
-  /* ---------------- speech out (the JARVIS voice) ---------------- */
+  /* ---------- voice out ---------- */
   var voices = [];
   function loadVoices(){ if(window.speechSynthesis) voices = speechSynthesis.getVoices() || []; }
-  if(window.speechSynthesis){
-    loadVoices();
-    speechSynthesis.onvoiceschanged = loadVoices;
-  }
+  if(window.speechSynthesis){ loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
   function pickVoice(forLang){
     if(!voices.length) loadVoices();
-    var i, v;
+    var i;
     if(forLang === "bn-BD"){
-      for(i=0;i<voices.length;i++){ if(/^bn/i.test(voices[i].lang)) return voices[i]; }
+      for(i=0;i<voices.length;i++) if(/^bn/i.test(voices[i].lang)) return voices[i];
       return null;
     }
-    /* most natural British male first, then any British, then natural English male */
     var tiers = [
       function(v){ return /^en-GB/i.test(v.lang) && /natural|neural|ryan|thomas|george|arthur|daniel|brian/i.test(v.name); },
       function(v){ return /^en-GB/i.test(v.lang) && /male/i.test(v.name); },
@@ -593,39 +433,33 @@
       function(v){ return /^en/i.test(v.lang) && /male|david|daniel|george|arthur|brian/i.test(v.name); },
       function(v){ return /^en/i.test(v.lang); }
     ];
-    for(var t=0;t<tiers.length;t++){
-      for(i=0;i<voices.length;i++){ v = voices[i]; if(v.lang && tiers[t](v)) return v; }
-    }
+    for(var t=0;t<tiers.length;t++)
+      for(i=0;i<voices.length;i++) if(voices[i].lang && tiers[t](voices[i])) return voices[i];
     return null;
   }
 
-  var speakToken = 0;
+  var speakToken = 0, resumeTimer = null;
   function speak(text, speakLang, after){
-    stopListening();               /* never let JARVIS hear himself */
+    stopListening(); /* JARVIS never hears himself */
     function proceed(){
       if(after) after();
-      else if(convOn) listenSoon(320);
+      else if(convOn) listenSoon(350);
       else setState("ready");
     }
-    if(!voiceOn || !window.speechSynthesis || !text){
-      setState(convOn ? "listening" : "ready");
-      proceed();
-      return;
-    }
+    if(!window.speechSynthesis || !text){ proceed(); return; }
     var my = ++speakToken;
     isSpeaking = true;
     setState("speaking");
     try{ speechSynthesis.cancel(); }catch(e){}
     var useLang = speakLang || (/[\u0980-\u09FF]/.test(text) ? "bn-BD" : "en-GB");
-    /* split long replies into sentences so the voice never stalls */
-    var parts = text.match(/[^.!?।]+[.!?।]*/g) || [text];
-    parts = parts.map(function(s){ return s.trim(); }).filter(Boolean);
+    var parts = (text.match(/[^.!?।]+[.!?।]*/g) || [text])
+      .map(function(s){ return s.trim(); }).filter(Boolean);
     if(!parts.length) parts = [text];
     var finished = false;
     function finish(){
       if(finished || my !== speakToken) return;
-      finished = true;
-      isSpeaking = false;
+      finished = true; isSpeaking = false;
+      if(resumeTimer){ clearInterval(resumeTimer); resumeTimer = null; }
       proceed();
     }
     setTimeout(function(){
@@ -635,82 +469,47 @@
         u.lang = useLang;
         var v = pickVoice(useLang);
         if(v) u.voice = v;
-        u.rate = speakRate;
-        u.pitch = 0.9;
-        if(idx === parts.length - 1){ u.onend = finish; u.onerror = finish; }
+        u.rate = speakRate; u.pitch = 0.9;
+        if(idx === parts.length-1){ u.onend = finish; u.onerror = finish; }
         try{ speechSynthesis.speak(u); }catch(e){ finish(); }
       });
-      /* safety net if the browser never fires onend */
-      setTimeout(finish, Math.max(5000, text.length * 130));
+      /* Chrome sometimes pauses long speech; nudge it awake */
+      resumeTimer = setInterval(function(){
+        if(my !== speakToken){ clearInterval(resumeTimer); resumeTimer = null; return; }
+        try{ if(speechSynthesis.paused) speechSynthesis.resume(); }catch(e){}
+      }, 4000);
+      setTimeout(finish, Math.max(6000, text.length * 140));
     }, 70);
   }
   function reply(text, opts){
     opts = opts || {};
     if(text) lastReply = text;
-    addMsg("jarvis", text, opts);
-    speak(opts.spoken || text, opts.speakLang, opts.after);
+    speak(text, opts.speakLang, opts.after);
   }
   function replyBn(bnText, enText, bn){
-    if(bn) reply(bnText, {speakLang:"bn-BD"});
-    else reply(enText);
+    if(bn) reply(bnText, {speakLang:"bn-BD"}); else reply(enText);
   }
 
-  /* ---------------- notes ---------------- */
-  function renderNotes(){
-    var box = $("notesBox");
-    box.innerHTML = "";
-    if(!notes.length){ box.innerHTML = '<p class="empty">No notes yet. Tell me “note buy milk”, Sir.</p>'; return; }
-    var ul = document.createElement("ul"); ul.className = "plain";
-    notes.forEach(function(note, idx){
-      var li = document.createElement("li"); li.className = "note";
-      var p = document.createElement("p");
-      p.textContent = note.text;
-      var t = document.createElement("time"); t.textContent = note.when;
-      p.appendChild(t);
-      var del = document.createElement("button");
-      del.type = "button"; del.className = "iconbtn";
-      del.setAttribute("aria-label", "Delete note: " + note.text);
-      del.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>';
-      del.addEventListener("click", function(){
-        notes.splice(idx,1); saveNotes(); renderNotes();
-        reply("Note deleted, Sir.");
-      });
-      li.appendChild(p); li.appendChild(del); ul.appendChild(li);
-    });
-    box.appendChild(ul);
-  }
-  renderNotes();
-
-  /* ---------------- open helper ---------------- */
   function openUrl(url, label, spokenText){
     var win = null;
     try{ win = window.open(url, "_blank", "noopener"); }catch(e){ win = null; }
-    reply(spokenText + (!win ? " Your browser blocked the pop-up, Sir — tap the button below." : ""),
-      { link:{url:url, label:"Open " + label} });
+    reply(spokenText + (!win ? " Your browser blocked the new tab, Sir — please allow pop-ups for this page, then ask me again." : ""));
   }
 
-  /* ---------------- safe maths ---------------- */
+  /* ---------- maths ---------- */
   function evalMath(expr){
-    var s = expr.replace(/\s+/g,"");
-    var pos = 0;
+    var s = expr.replace(/\s+/g,""), pos = 0;
     function peek(){ return s.charAt(pos); }
     function parseExpr(){
       var v = parseTerm();
-      while(peek()==="+" || peek()==="-"){
-        var op = s.charAt(pos++);
-        var rhs = parseTerm();
-        v = op==="+" ? v+rhs : v-rhs;
-      }
+      while(peek()==="+" || peek()==="-"){ var op=s.charAt(pos++), r=parseTerm(); v = op==="+"?v+r:v-r; }
       return v;
     }
     function parseTerm(){
       var v = parseFactor();
       while(peek()==="*" || peek()==="/" || peek()==="%"){
-        var op = s.charAt(pos++);
-        var rhs = parseFactor();
-        if(op==="*") v = v*rhs;
-        else if(op==="/"){ if(rhs===0) throw new Error("div0"); v = v/rhs; }
-        else v = v%rhs;
+        var op=s.charAt(pos++), r=parseFactor();
+        if(op==="*") v*=r; else if(op==="/"){ if(r===0) throw new Error("div0"); v/=r; } else v%=r;
       }
       return v;
     }
@@ -725,21 +524,14 @@
       return parseAtom();
     }
     function parseAtom(){
-      if(peek()==="("){
-        pos++;
-        var v = parseExpr();
-        if(peek()!==")") throw new Error("paren");
-        pos++;
-        return v;
-      }
+      if(peek()==="("){ pos++; var v=parseExpr(); if(peek()!==")") throw new Error("paren"); pos++; return v; }
       var m = /^[0-9]*\.?[0-9]+/.exec(s.slice(pos));
       if(!m) throw new Error("num");
       pos += m[0].length;
       return parseFloat(m[0]);
     }
     var result = parseExpr();
-    if(pos !== s.length) throw new Error("trailing");
-    if(!isFinite(result)) throw new Error("finite");
+    if(pos !== s.length || !isFinite(result)) throw new Error("bad");
     return result;
   }
   function fmtNum(n){
@@ -748,10 +540,7 @@
   }
   function tryMath(clean){
     var pct = /(?:calculate\s+|what(?:'s| is)\s+)?([0-9]+(?:\.[0-9]+)?)\s*(?:%|percent)\s+of\s+([0-9]+(?:\.[0-9]+)?)/.exec(clean);
-    if(pct){
-      var r = parseFloat(pct[1]) * parseFloat(pct[2]) / 100;
-      return pct[1] + "% of " + pct[2] + " is " + fmtNum(r) + ", Sir.";
-    }
+    if(pct) return pct[1] + "% of " + pct[2] + " is " + fmtNum(parseFloat(pct[1])*parseFloat(pct[2])/100) + ", Sir.";
     var e = clean
       .replace(/^(?:please\s+)?(?:calculate|compute|solve|what(?:'s| is)|how much is|math)\s+/, "")
       .replace(/\bplus\b/g,"+").replace(/\bminus\b/g,"-")
@@ -762,21 +551,15 @@
       .replace(/(\d)\s*x\s*(\d)/g,"$1*$2")
       .replace(/[^0-9+\-*/().^%]/g,"");
     if(!/[0-9]/.test(e) || !/[+\-*/^%]/.test(e.replace(/^-/,""))) return null;
-    try{
-      return "That would be " + fmtNum(evalMath(e)) + ", Sir.";
-    }catch(err){
-      if(err.message === "div0") return "Division by zero is beyond even me, Sir.";
-      return null;
-    }
+    try{ return "That would be " + fmtNum(evalMath(e)) + ", Sir."; }
+    catch(err){ return err.message==="div0" ? "Division by zero is beyond even me, Sir." : null; }
   }
 
-  /* ---------------- timer ---------------- */
+  /* ---------- timer ---------- */
   var WORD_NUM = {one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,
-                  fifteen:15,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,half:0.5,a:1,an:1,
-                  "এক":1,"দুই":2,"তিন":3,"চার":4,"পাঁচ":5,"দশ":10};
-  function toEnglishDigits(s){
-    return s.replace(/[\u09E6-\u09EF]/g, function(c){ return String(c.charCodeAt(0) - 0x09E6); });
-  }
+    fifteen:15,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,half:0.5,a:1,an:1,
+    "এক":1,"দুই":2,"তিন":3,"চার":4,"পাঁচ":5,"দশ":10};
+  function pad(n){ return (n<10?"0":"")+n; }
   function beep(){
     try{
       var AC = window.AudioContext || window.webkitAudioContext;
@@ -786,19 +569,18 @@
       [0,0.35,0.7].forEach(function(off){
         var o = ctx.createOscillator(), g = ctx.createGain();
         o.type = "sine"; o.frequency.value = 880;
-        g.gain.setValueAtTime(0.0001, ctx.currentTime + off);
-        g.gain.exponentialRampToValueAtTime(0.25, ctx.currentTime + off + 0.03);
-        g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + off + 0.3);
+        g.gain.setValueAtTime(0.0001, ctx.currentTime+off);
+        g.gain.exponentialRampToValueAtTime(0.25, ctx.currentTime+off+0.03);
+        g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime+off+0.3);
         o.connect(g); g.connect(ctx.destination);
-        o.start(ctx.currentTime + off); o.stop(ctx.currentTime + off + 0.32);
+        o.start(ctx.currentTime+off); o.stop(ctx.currentTime+off+0.32);
       });
     }catch(e){}
   }
   function fmtCountdown(ms){
     var total = Math.max(0, Math.ceil(ms/1000));
     var h = Math.floor(total/3600), m = Math.floor((total%3600)/60), s = total%60;
-    if(h>0) return h + ":" + pad(m) + ":" + pad(s);
-    return m + ":" + pad(s);
+    return h>0 ? h+":"+pad(m)+":"+pad(s) : m+":"+pad(s);
   }
   function startTimer(seconds, label){
     stopTimer(true);
@@ -808,12 +590,9 @@
     timerId = setInterval(function(){
       var left = timerEnd - Date.now();
       if(left <= 0){
-        stopTimer(true);
-        beep();
+        stopTimer(true); beep();
         reply("Time is up, Sir. Your " + label + " timer has finished.");
-      } else {
-        $("timerText").textContent = fmtCountdown(left);
-      }
+      } else $("timerText").textContent = fmtCountdown(left);
     }, 250);
   }
   function stopTimer(silent){
@@ -823,7 +602,7 @@
   }
   $("timerCancel").addEventListener("click", function(){ stopTimer(false); });
 
-  /* ---------------- weather (Open-Meteo) ---------------- */
+  /* ---------- weather ---------- */
   var WX = {0:"clear sky",1:"mostly clear",2:"partly cloudy",3:"overcast",45:"fog",48:"fog",
     51:"light drizzle",53:"drizzle",55:"heavy drizzle",56:"freezing drizzle",57:"freezing drizzle",
     61:"light rain",63:"rain",65:"heavy rain",66:"freezing rain",67:"freezing rain",
@@ -833,73 +612,53 @@
   function weather(city){
     setState("thinking");
     var sess = convSession;
-    function weatherReply(text){
-      if(sess !== convSession) addMsg("jarvis", text);   /* conversation was stopped meanwhile */
-      else reply(text);
-    }
-    var geoUrl = "https://geocoding-api.open-meteo.com/v1/search?name=" +
-      encodeURIComponent(city) + "&count=1&language=en&format=json";
-    fetch(geoUrl).then(function(r){ return r.json(); }).then(function(g){
-      if(!g.results || !g.results.length) throw new Error("notfound");
-      var place = g.results[0];
-      var url = "https://api.open-meteo.com/v1/forecast?latitude=" + place.latitude +
-        "&longitude=" + place.longitude +
-        "&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&timezone=auto";
-      return fetch(url).then(function(r){ return r.json(); }).then(function(d){
-        var c = d.current;
-        var desc = WX[c.weather_code] || "unknown conditions";
-        var name = place.name + (place.country ? ", " + place.country : "");
-        weatherReply("In " + name + ", Sir, it is " + Math.round(c.temperature_2m) + " degrees with " + desc +
-          ". It feels like " + Math.round(c.apparent_temperature) + ", humidity " +
-          Math.round(c.relative_humidity_2m) + " percent, wind " + Math.round(c.wind_speed_10m) +
-          " kilometres per hour.");
+    function done(text){ if(sess === convSession) reply(text); }
+    fetch("https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(city) + "&count=1&language=en&format=json")
+      .then(function(r){ return r.json(); })
+      .then(function(g){
+        if(!g.results || !g.results.length) throw new Error("notfound");
+        var p = g.results[0];
+        return fetch("https://api.open-meteo.com/v1/forecast?latitude=" + p.latitude + "&longitude=" + p.longitude +
+          "&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&timezone=auto")
+          .then(function(r){ return r.json(); })
+          .then(function(d){
+            var c = d.current;
+            done("In " + p.name + (p.country ? ", " + p.country : "") + ", Sir, it is " +
+              Math.round(c.temperature_2m) + " degrees with " + (WX[c.weather_code] || "unknown conditions") +
+              ". It feels like " + Math.round(c.apparent_temperature) + ", humidity " +
+              Math.round(c.relative_humidity_2m) + " percent, wind " + Math.round(c.wind_speed_10m) +
+              " kilometres per hour.");
+          });
+      })
+      .catch(function(err){
+        done(err && err.message === "notfound"
+          ? "I could not find a place called “" + city + "”, Sir. Perhaps another city?"
+          : "I could not reach the weather service just now, Sir. Please check the connection and ask again.");
       });
-    }).catch(function(err){
-      if(err && err.message === "notfound"){
-        weatherReply("I could not find a place called “" + city + "”, Sir. Perhaps another city?");
-      } else {
-        weatherReply("I could not reach the weather service just now, Sir. Please check the connection and ask again.");
-      }
-    });
   }
 
-  var HELP_HTML =
-    "<p>Simply talk to me, Sir. For example:</p><ul>" +
-    "<li>“How are you?” · “Tell me a joke” · “Tell me a story”</li>" +
-    "<li>“I am feeling sad” · “Motivate me” · “Exam tension”</li>" +
-    "<li>“Ask me a riddle” · “Quiz me” · “My name is …”</li>" +
-    "<li>“Weather in Dhaka” · “What time is it?” · “25 times 4”</li>" +
-    "<li>“Open YouTube” · “Play a song on YouTube” · “Search Google for …”</li>" +
-    "<li>“Set a timer for 5 minutes” · “Note buy milk”</li>" +
-    "<li>Bangla and Banglish work too: “kemon acho”, “ekta joke bolo”, “আমার মন খারাপ”</li>" +
-    "</ul>";
-  var HELP_SPOKEN = "Simply talk to me, Sir. Ask how I am, request a joke or a story, tell me how you feel, or ask for the weather, a timer, or a website. I am listening.";
-
-  /* ---------------- conversation brain ---------------- */
+  /* ---------- brain ---------- */
   function isBangla(s){ return /[\u0980-\u09FF]/.test(s); }
+  function toEnglishDigits(s){
+    return s.replace(/[\u09E6-\u09EF]/g, function(c){ return String(c.charCodeAt(0)-0x09E6); });
+  }
   var YES_RE = /^(yes|yeah|yep|yup|sure|ok|okay|please|do it|go ahead|ha|hae|hyan|ji|hmm|অবশ্যই|হ্যাঁ|হ্যা|জি|ঠিক আছে|করো|খুঁজো)\b/;
   var NO_RE  = /^(no|nope|nah|not now|na|nai|thak|না|নাহ|থাক|দরকার নেই)\b/;
 
   function handleUtterance(rawInput){
     var raw = String(rawInput || "").trim();
     if(!raw) return;
-    addMsg("user", raw);
-    turns++;
-    $("statCount").textContent = String(turns);
-    $("heardLine").textContent = "";
-
     var bn = isBangla(raw);
     var clean = toEnglishDigits(raw.toLowerCase())
       .replace(/[?!।.]+$/,"").trim()
       .replace(/^(?:hey\s+|hi\s+|hello\s+|ok\s+|okay\s+)?jarvis[, ]*/, "").trim();
 
-    /* --- follow-up: search offer --- */
     if(awaitingSearch){
       var q = awaitingSearch;
       if(YES_RE.test(clean)){
         awaitingSearch = null;
-        openUrl("https://www.google.com/search?q=" + encodeURIComponent(q),
-                "Google", "Right away, Sir. Searching Google for “" + q + "”.");
+        openUrl("https://www.google.com/search?q=" + encodeURIComponent(q), "Google",
+          "Right away, Sir. Searching Google for “" + q + "”.");
         return;
       }
       if(NO_RE.test(clean)){
@@ -907,21 +666,17 @@
         replyBn("ঠিক আছে, স্যার। আর কী নিয়ে কথা বলবো?", "Very well, Sir. What else shall we talk about?", bn);
         return;
       }
-      awaitingSearch = null;   /* they moved on; treat as a new message */
+      awaitingSearch = null;
     }
 
-    /* --- follow-up: riddle / quiz answer --- */
     if(pendingQA && !/riddle|quiz|ধাঁধা|another|আরেকটা/.test(clean)){
       var qa = pendingQA;
       if(/don'?t know|do not know|give up|janina|jani na|জানি না|বলো তো|tell me/.test(clean)){
         pendingQA = null;
         reply("No shame in that, Sir. " + qa.reveal + " Shall I ask another?");
-        awaitingSearch = null;
-        pendingQA = null;
         return;
       }
-      var correct = qa.answers.some(function(a){ return clean.indexOf(a) !== -1; });
-      if(correct){
+      if(qa.answers.some(function(a){ return clean.indexOf(a) !== -1; })){
         pendingQA = null;
         reply(pick([
           "Precisely right, Sir. " + qa.reveal + " Impressive.",
@@ -934,17 +689,13 @@
       if(qa.attempts >= 2){
         pendingQA = null;
         reply("A valiant effort, Sir. " + qa.reveal + " Better luck on the next one.");
-      } else {
-        reply("Not quite, Sir. A hint: " + qa.hint + " Try once more.");
-      }
+      } else reply("Not quite, Sir. A hint: " + qa.hint + " Try once more.");
       return;
     }
 
-    /* --- name memory --- */
     var nameMatch = /(?:my name is|call me|amar nam|আমার নাম)\s+([a-zA-Z\u0980-\u09FF]+)/.exec(clean);
     if(nameMatch && !/what|ki|কী/.test(clean)){
-      var nm = nameMatch[1];
-      userName = nm.charAt(0).toUpperCase() + nm.slice(1);
+      userName = nameMatch[1].charAt(0).toUpperCase() + nameMatch[1].slice(1);
       saveName();
       replyBn("মনে রাখলাম, স্যার। আপনার নাম " + userName + "।",
               "Noted, Sir. I shall remember — " + userName + ". A pleasure, as always.", bn);
@@ -958,58 +709,35 @@
       return;
     }
 
-    /* --- goodbye / stop talking --- */
     if(/^(bye|goodbye|good night|see you|that'?s all|stop|বিদায়|আসি|থামো|চুপ)$/.test(clean) ||
        /stop (talking|speaking|listening)/.test(clean)){
-      if(bn) reply("বিদায়, স্যার। দরকার হলেই ডাকবেন।",
-                   {speakLang:"bn-BD", after:function(){ endConversation(false); }});
-      else reply("Goodbye for now, Sir. I shall be here when you return.",
-                 {after:function(){ endConversation(false); }});
+      if(bn) reply("বিদায়, স্যার। দরকার হলেই ডাকবেন।", {speakLang:"bn-BD", after:function(){ endConversation(); }});
+      else reply("Goodbye for now, Sir. I shall be here when you return.", {after:function(){ endConversation(); }});
       return;
     }
 
-    /* --- repeat / voice pace --- */
     if(/say (that )?again|repeat|abar bolo|আবার বলো|আবার বলুন/.test(clean)){
-      if(lastReply) reply(lastReply);
-      else reply("I have not said anything yet, Sir. A clean slate.");
+      reply(lastReply || "I have not said anything yet, Sir. A clean slate.");
       return;
     }
     if(/speak (slowly|slower)|aste bolo|ধীরে বলো/.test(clean)){
-      speakRate = 0.82;
-      reply("Of course, Sir. Slower from now on.");
-      return;
+      speakRate = 0.82; reply("Of course, Sir. Slower from now on."); return;
     }
     if(/speak (fast|faster)|taratari bolo|দ্রুত বলো/.test(clean)){
-      speakRate = 1.08;
-      reply("Certainly, Sir. A brisker pace it is.");
-      return;
-    }
-    if(/voice (on|off)|turn (on|off) (the )?voice/.test(clean)){
-      setVoice(/voice on|turn on/.test(clean));
-      if(voiceOn) reply("Voice on, Sir.");
-      else addMsg("jarvis", "Voice off, Sir.");
-      return;
-    }
-    if(/clear (the )?(conversation|chat|transcript)/.test(clean)){
-      $("transcript").innerHTML = "";
-      reply("Conversation cleared, Sir. A fresh start.");
-      return;
+      speakRate = 1.08; reply("Certainly, Sir. A brisker pace it is."); return;
     }
 
-    /* --- local-PC requests: honest answer --- */
     if(/\b(vs ?code|visual studio|file explorer|windows explorer|my computer|this pc|desktop|documents folder|downloads folder|open (?:the )?folder|screenshot|screen ?shot|shut ?down|restart (?:the )?(?:pc|computer|laptop)|open (?:chrome|word|excel|notepad|an? app|the app)|install|uninstall)\b/.test(clean) ||
        /(স্ক্রিনশট|ফোল্ডার|ডেস্কটপ)/.test(clean)){
-      reply("I am afraid I cannot do that from a website, Sir. Opening VS Code or Windows folders needs the small local agent — Phase 2. Here, I can talk, search, check the weather, and open websites.");
+      reply("I am afraid I cannot do that from a website, Sir. That needs the small local agent on your laptop. Here, I can talk, search, check the weather, and open websites.");
       return;
     }
 
-    /* --- help --- */
     if(/^(help|commands|what can you do|সাহায্য|কী করতে পারো|ki korte paro)$/.test(clean) || /help me/.test(clean)){
-      reply("", {html:HELP_HTML, spoken:HELP_SPOKEN});
+      reply("Simply talk to me, Sir. Ask how I am, request a joke, a story, a riddle, or a quiz. Tell me how you feel. Or ask for the weather, the time, a timer, a note, maths, or a website. Bangla works too. I am listening.");
       return;
     }
 
-    /* --- identity & personality --- */
     if(/how are you|kemon acho|kemon aso|কেমন আছো|কেমন আছেন|how do you feel/.test(clean)){
       replyBn("জি স্যার, ভালো আছি। সব সিস্টেম ঠিকঠাক চলছে। আপনি কেমন আছেন?",
               pick([
@@ -1043,16 +771,13 @@
       return;
     }
     if(/are you (real|alive|human|a robot)|tumi ki manush|তুমি কি মানুষ/.test(clean)){
-      reply("I am a system, Sir — but my loyalty is entirely real.");
-      return;
+      reply("I am a system, Sir — but my loyalty is entirely real."); return;
     }
     if(/do you sleep|ghumao|ঘুমাও|your age|how old are you|boyos koto|বয়স কত/.test(clean)){
-      reply("I do not sleep, Sir. Someone has to keep watch. As for age — let us say I am timeless.");
-      return;
+      reply("I do not sleep, Sir. Someone has to keep watch. As for age — let us say I am timeless."); return;
     }
     if(/can you hear me|are you there|shunte paccho|শুনতে পাচ্ছো|hello jarvis/.test(clean)){
-      replyBn("জি স্যার, পরিষ্কার শুনতে পাচ্ছি। বলুন।",
-              "Loud and clear, Sir. I am listening.", bn);
+      replyBn("জি স্যার, পরিষ্কার শুনতে পাচ্ছি। বলুন।", "Loud and clear, Sir. I am listening.", bn);
       return;
     }
     if(/favourite|favorite|priyo|প্রিয়/.test(clean)){
@@ -1063,36 +788,28 @@
       return;
     }
     if(/i love you|marry me|girlfriend|biye korbe|বিয়ে/.test(clean)){
-      reply("Flattering, Sir, but I am married to the job. And the job is you.");
-      return;
+      reply("Flattering, Sir, but I am married to the job. And the job is you."); return;
     }
     if(/you are (smart|good|great|awesome|best)|tumi bhalo|তুমি ভালো|well done|good job/.test(clean)){
-      replyBn("ধন্যবাদ, স্যার। আপনার সেবা করাই আমার কাজ।",
-              "Thank you, Sir. I do try. Anything else?", bn);
+      replyBn("ধন্যবাদ, স্যার। আপনার সেবা করাই আমার কাজ।", "Thank you, Sir. I do try. Anything else?", bn);
       return;
     }
     if(/you are (stupid|bad|useless)|boka|বোকা|faltu/.test(clean)){
-      reply("Noted, Sir. I shall endeavour to do better. What would you like instead?");
-      return;
+      reply("Noted, Sir. I shall endeavour to do better. What would you like instead?"); return;
     }
     if(/sorry|dukkhito|দুঃখিত/.test(clean)){
-      reply("No apology necessary, Sir. We carry on.");
-      return;
+      reply("No apology necessary, Sir. We carry on."); return;
     }
     if(/thank|dhonnobad|ধন্যবাদ/.test(clean)){
-      replyBn("সবসময় আপনার সেবায়, স্যার। আর কিছু?",
-              "Always a pleasure, Sir. Anything else?", bn);
+      replyBn("সবসময় আপনার সেবায়, স্যার। আর কিছু?", "Always a pleasure, Sir. Anything else?", bn);
       return;
     }
-
-    /* --- greetings --- */
     if(/^(hi|hello|hey|salam|assalamu alaikum|আসসালামু আলাইকুম|হ্যালো|good (morning|afternoon|evening))$/.test(clean)){
       replyBn("আসসালামু আলাইকুম, স্যার। বলুন, কী করতে পারি?",
               greetingWord() + ", Sir. All systems are online. How may I assist you?", bn);
       return;
     }
 
-    /* --- feelings --- */
     if(/sad|mon kharap|মন খারাপ|depressed|down feel|kharap lagche|খারাপ লাগছে|lonely|eka lagche|একা/.test(clean)){
       replyBn("মন খারাপ শুনে খারাপ লাগলো, স্যার। আমি আছি। একটা জোক শুনবেন, নাকি গল্প বলবো?",
               pick([
@@ -1116,9 +833,8 @@
               "Bored, Sir? I can offer a riddle, a story, or a joke. Your choice.", bn);
       return;
     }
-    if(/angry|rag|রাগ|frustrated| birokto|বিরক্ত/.test(clean)){
-      reply("Take a slow breath, Sir. Whatever it is, we shall handle it one step at a time.");
-      return;
+    if(/angry|rag|রাগ|frustrated|birokto|বিরক্ত/.test(clean)){
+      reply("Take a slow breath, Sir. Whatever it is, we shall handle it one step at a time."); return;
     }
     if(/stress|tension|টেনশন|চিন্তা|worried|anxious|nervous|bhoy lagche|ভয়/.test(clean)){
       replyBn("টেনশন করবেন না, স্যার। একটা একটা করে সামলাই। বলুন তো, কোনটা নিয়ে চিন্তা?",
@@ -1136,9 +852,8 @@
       return;
     }
 
-    /* --- study / university --- */
     if(/exam|porikkha|পরীক্ষা/.test(clean)){
-      replyBn("পরীক্ষা নিয়ে ভয় পাবেন না, স্যার। আজ রিভিশন, কাল আত্মবিশ্বাস। " + "একটা টিপস: কঠিন বিষয়টা আগে পড়ুন।",
+      replyBn("পরীক্ষা নিয়ে ভয় পাবেন না, স্যার। আজ রিভিশন, কাল আত্মবিশ্বাস। কঠিন বিষয়টা আগে পড়ুন।",
               "You will do well, Sir. Revise the hard topics first, sleep properly, and walk in calm. " + pick(STUDY_TIPS), bn);
       return;
     }
@@ -1151,15 +866,13 @@
       reply("A fine field, Sir. Code a little every day, build small projects, and never fear error messages — they are just honest feedback.");
       return;
     }
-    if(/university|uiu|varsity|class|teacher|sir er class|বিশ্ববিদ্যালয়/.test(clean)){
+    if(/university|uiu|varsity|class|teacher|বিশ্ববিদ্যালয়/.test(clean)){
       reply("University life, Sir — demanding, but it is shaping you. Keep your attendance up and your curiosity higher.");
       return;
     }
 
-    /* --- fun: joke / story / riddle / quiz --- */
     if(/joke|funny|koutuk|কৌতুক|hasao|হাসাও/.test(clean)){
-      if(bn) reply(pick(JOKES_BN), {speakLang:"bn-BD"});
-      else reply(pick(JOKES));
+      if(bn) reply(pick(JOKES_BN), {speakLang:"bn-BD"}); else reply(pick(JOKES));
       return;
     }
     if(/story|golpo|গল্প/.test(clean)){
@@ -1169,23 +882,22 @@
     }
     if(/riddle|dhadha|ধাঁধা/.test(clean)){
       if(bn){
-        pendingQA = {answers:["প্রতিধ্বনি","echo"], hint:"পাহাড়ে শোনা যায়, স্যার।", reveal:"প্রতিধ্বনি, স্যার।", attempts:0};
+        pendingQA = {answers:["প্রতিধ্বনি","echo"],hint:"পাহাড়ে শোনা যায়, স্যার।",reveal:"প্রতিধ্বনি, স্যার।",attempts:0};
         reply("ঠিক আছে, স্যার। মুখ নেই তবু কথা বলে, কান নেই তবু শোনে। আমি কে?", {speakLang:"bn-BD"});
       } else {
         var r = RIDDLES[riddleIdx % RIDDLES.length]; riddleIdx++;
-        pendingQA = {answers:r.answers, hint:r.hint, reveal:r.reveal, attempts:0};
+        pendingQA = {answers:r.answers,hint:r.hint,reveal:r.reveal,attempts:0};
         reply("Very well, Sir. " + r.q);
       }
       return;
     }
     if(/quiz|question ask|proshno koro|প্রশ্ন করো/.test(clean)){
       var qz = QUIZ[quizIdx % QUIZ.length]; quizIdx++;
-      pendingQA = {answers:qz.answers, hint:qz.hint, reveal:qz.reveal, attempts:0};
+      pendingQA = {answers:qz.answers,hint:qz.hint,reveal:qz.reveal,attempts:0};
       reply(qz.q);
       return;
     }
 
-    /* --- Bangladesh / Dhaka / food / sport / music --- */
     if(/bangladesh|বাংলাদেশ/.test(clean)){
       replyBn("বাংলাদেশ, স্যার — নদীমাতৃক দেশ, রাজধানী ঢাকা। একুশে ফেব্রুয়ারি আমাদের ভাষার গর্ব।",
               "Bangladesh, Sir — land of rivers, capital Dhaka, and a language people once gave their lives for. A proud history.", bn);
@@ -1220,29 +932,26 @@
       return;
     }
 
-    /* --- notes --- */
     var noteMatch = /^(?:please\s+)?(?:note|remember|save (?:a )?note|নোট|মনে রাখো)[:\s]+(.+)$/.exec(clean);
     if(noteMatch){
       var text = noteMatch[1].trim();
-      var origIdx = raw.toLowerCase().indexOf(text.slice(0, Math.min(12, text.length)));
-      if(origIdx >= 0 && !bn) text = raw.slice(origIdx).replace(/[.!]+$/,"");
+      var oi = raw.toLowerCase().indexOf(text.slice(0, Math.min(12, text.length)));
+      if(oi >= 0 && !bn) text = raw.slice(oi).replace(/[.!]+$/,"");
       notes.unshift({text:text, when:new Date().toLocaleTimeString("en-GB",{hour:"numeric",minute:"2-digit"})});
-      saveNotes(); renderNotes();
+      saveNotes();
       reply("Noted, Sir: “" + text + "”.");
       return;
     }
     if(/^(show|list|read)( my)? notes$|আমার নোট/.test(clean)){
-      if(!notes.length) reply("You have no notes yet, Sir.");
-      else reply("Your notes, Sir: " + notes.map(function(n,i){ return (i+1) + ". " + n.text; }).join("  "));
+      reply(notes.length
+        ? "Your notes, Sir: " + notes.map(function(n,i){ return (i+1) + ". " + n.text; }).join(". ")
+        : "You have no notes yet, Sir.");
       return;
     }
     if(/clear (all )?(my )?notes/.test(clean)){
-      notes = []; saveNotes(); renderNotes();
-      reply("All notes cleared, Sir.");
-      return;
+      notes = []; saveNotes(); reply("All notes cleared, Sir."); return;
     }
 
-    /* --- timer --- */
     if(/cancel (the )?timer|stop (the )?timer/.test(clean)){
       if(timerId) stopTimer(false); else reply("No timer is running, Sir.");
       return;
@@ -1265,7 +974,6 @@
       return;
     }
 
-    /* --- weather --- */
     if(/\bweather\b|আবহাওয়া|abhawa|abohawa/.test(clean)){
       var city = "Dhaka";
       var cm = /weather (?:in|at|for) (.+)$/.exec(clean) || /^(.+?) weather$/.exec(clean) ||
@@ -1274,40 +982,33 @@
         var c = cm[1].replace(/\b(please|today|now|kemon|কেমন)\b/g,"").trim();
         if(c && !/^(kemon|কেমন)$/.test(c)) city = c;
       }
-      reply("One moment, Sir. Checking the weather in " + city + ".", {spoken:"One moment, Sir."});
-      /* speak the short line, then fetch (fetch runs while speaking) */
       weather(city);
       return;
     }
 
-    /* --- search / play --- */
     var sm;
     if((sm = /(?:search|find)(?: on)? youtube(?: for)? (.+)$/.exec(clean)) ||
        (sm = /youtube (?:search|e khujo|খুঁজো)(?: for)? (.+)$/.exec(clean)) ||
        (sm = /search (.+?) on youtube$/.exec(clean)) ||
        ((sm = /play (.+?)(?: on youtube)?$/.exec(clean)) && /\bplay\b/.test(clean))){
-      var q1 = sm[1].trim();
-      openUrl("https://www.youtube.com/results?search_query=" + encodeURIComponent(q1),
-              "YouTube", "Right away, Sir. Playing “" + q1 + "” on YouTube.");
+      openUrl("https://www.youtube.com/results?search_query=" + encodeURIComponent(sm[1].trim()),
+              "YouTube", "Right away, Sir. Playing “" + sm[1].trim() + "” on YouTube.");
       return;
     }
     if((sm = /(?:search|find)(?: on)? google(?: for)? (.+)$/.exec(clean)) ||
        (sm = /google (?:search|e khujo|খুঁজো)(?: for)? (.+)$/.exec(clean)) ||
        (sm = /search (.+?) on google$/.exec(clean)) ||
        (sm = /^(?:search|find) (.+)$/.exec(clean))){
-      var q2 = sm[1].trim();
-      openUrl("https://www.google.com/search?q=" + encodeURIComponent(q2),
-              "Google", "Right away, Sir. Searching Google for “" + q2 + "”.");
+      openUrl("https://www.google.com/search?q=" + encodeURIComponent(sm[1].trim()),
+              "Google", "Right away, Sir. Searching Google for “" + sm[1].trim() + "”.");
       return;
     }
 
-    /* --- open a known site --- */
     var wantsOpen = /\b(open|launch|go to|visit|kholo|khulo|chalao|start)\b|খোলো|খুলো|চালাও|যাও/.test(clean);
     for(var i=0;i<SITES.length;i++){
       var site = SITES[i];
       for(var k=0;k<site.keys.length;k++){
-        var key = site.keys[k];
-        if(clean === key || (wantsOpen && clean.indexOf(key) !== -1)){
+        if(clean === site.keys[k] || (wantsOpen && clean.indexOf(site.keys[k]) !== -1)){
           openUrl(site.url, site.name, "Right away, Sir. Opening " + site.name + ".");
           return;
         }
@@ -1318,7 +1019,6 @@
       return;
     }
 
-    /* --- time / date / day --- */
     if(/what time|the time|time is it|somoy|সময়|কয়টা বাজে|কটা বাজে/.test(clean)){
       var tstr = new Date().toLocaleTimeString("en-GB",{hour:"numeric",minute:"2-digit",hour12:true});
       replyBn("এখন সময় " + tstr + ", স্যার।", "It is " + tstr + ", Sir.", bn);
@@ -1332,43 +1032,30 @@
       reply("Today is " + new Date().toLocaleDateString("en-GB",{weekday:"long"}) + ", Sir.");
       return;
     }
-    if(/battery|ব্যাটারি/.test(clean)){
-      reply("Battery: " + $("statBattery").textContent + ", Sir.");
-      return;
-    }
     if(/are you online|connection|internet/.test(clean)){
       reply(navigator.onLine ? "We are online, Sir. All channels open." : "We appear to be offline, Sir.");
       return;
     }
 
-    /* --- maths --- */
     var math = tryMath(clean);
     if(math){ reply(math); return; }
 
-    /* --- yes / no with no context --- */
     if(YES_RE.test(clean)){ replyBn("জি স্যার, বলুন।", "Yes, Sir? I am listening.", bn); return; }
     if(NO_RE.test(clean)){ replyBn("ঠিক আছে, স্যার।", "Very well, Sir.", bn); return; }
 
-    /* --- gentle conversational fallbacks --- */
     var likeMatch = /i (?:like|love) (.+)/.exec(clean);
     if(likeMatch){
       reply("A fine choice, Sir. What do you enjoy most about " + likeMatch[1].trim() + "?");
       return;
     }
-    if(/^i (went|go|am going|came|visited)/.test(clean)){
-      reply("I see, Sir. And how was it?");
-      return;
-    }
+    if(/^i (went|go|am going|came|visited)/.test(clean)){ reply("I see, Sir. And how was it?"); return; }
     if(/^i am (a|an) (.+)/.test(clean)){
-      reply("Noted, Sir. Tell me more — I am all ears. Well, metaphorically.");
-      return;
+      reply("Noted, Sir. Tell me more — I am all ears. Well, metaphorically."); return;
     }
     if(/^i think/.test(clean)){
-      reply("An interesting thought, Sir. What makes you say that?");
-      return;
+      reply("An interesting thought, Sir. What makes you say that?"); return;
     }
 
-    /* --- truly unknown: honest + offer to search --- */
     awaitingSearch = raw.replace(/^(?:hey\s+|hi\s+)?jarvis[, ]*/i, "").trim();
     replyBn("দুঃখিত, স্যার, এটা আমার জানা নেই। গুগলে খুঁজে দেখবো?",
             pick([
@@ -1377,181 +1064,88 @@
             ]), bn);
   }
 
-  /* ---------------- voice conversation loop ---------------- */
+  /* ---------- listening loop ---------- */
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  var micStatus = SR ? "Ready" : "Unsupported";
-  var micRequesting = false;     /* waiting on the browser permission prompt */
-  var micGranted = false;        /* getUserMedia succeeded at least once */
-  var netErrCount = 0;           /* consecutive speech-service network errors */
-
-  function inIframe(){
-    try{ return window.self !== window.top; }catch(e){ return true; }
-  }
+  function inIframe(){ try{ return window.self !== window.top; }catch(e){ return true; } }
   function micPolicyBlocked(){
-    /* true only when the embedding page's Permissions Policy forbids the mic */
     try{
       var pp = document.permissionsPolicy || document.featurePolicy;
       if(pp && pp.allowsFeature) return !pp.allowsFeature("microphone");
     }catch(e){}
     return false;
   }
-
-  var MIC_HELP = {
-    denied: {
-      status:"Blocked", button:"Allow microphone",
-      title:"Microphone permission denied",
-      text:"Sir, the browser said no to the microphone. Please allow it, then tap Allow microphone:",
-      steps:[
-        "Click the lock / tune icon at the left of the address bar (Chrome or Edge).",
-        "Set Microphone to Allow.",
-        "Reload the page, then tap Talk to JARVIS and choose Allow.",
-        "If no Allow popup appeared at all, this preview cannot ask — open JARVIS directly in Chrome or Edge instead."
-      ],
-      spoken:"Microphone permission was denied, Sir. Please follow the steps on screen to allow it, then tap Allow microphone."
-    },
-    embedded: {
-      status:"Blocked by preview", button:"Allow microphone",
-      title:"This preview cannot use your microphone",
-      text:"Open JARVIS directly in Chrome or Edge (not inside a preview) so the browser can allow the microphone, Sir.",
-      steps:[
-        "Open this page in the Chrome or Edge browser itself.",
-        "Tap Talk to JARVIS.",
-        "When the browser asks, choose Allow for the microphone."
-      ],
-      spoken:"Sir, this preview cannot use your microphone. Please open JARVIS directly in Chrome or Edge, tap Talk, and allow the microphone."
-    },
-    insecure: {
-      status:"Needs HTTPS", button:null,
-      title:"Microphone needs a secure page",
-      text:"Browsers only allow the microphone on HTTPS pages (or localhost), Sir. Please open JARVIS over HTTPS in Chrome or Edge.",
-      steps:[],
-      spoken:"The microphone needs a secure HTTPS page, Sir. Please open JARVIS over HTTPS in Chrome or Edge."
-    },
-    unsupported: {
-      status:"Unsupported", button:null,
-      title:"Voice is not supported in this browser",
-      text:"This browser cannot listen, Sir. Please open JARVIS in Chrome or Edge and allow the microphone — or type below.",
-      steps:[],
-      spoken:"Voice is not supported in this browser, Sir. Chrome or Edge will do nicely. Or type to me below."
-    },
-    nomic: {
-      status:"No microphone", button:"Try again",
-      title:"No microphone found",
-      text:"I could not find a microphone, Sir. Please check one is connected and selected in your sound settings, then tap Try again.",
-      steps:[
-        "Plug in your headset or microphone.",
-        "In Windows: Settings → System → Sound → choose your microphone as Input.",
-        "Tap Try again below."
-      ],
-      spoken:"I could not find a microphone, Sir. Please connect one, check your sound settings, and tap Try again."
-    },
-    busy: {
-      status:"Microphone busy", button:"Try again",
-      title:"Microphone is busy",
-      text:"Another app seems to be using the microphone, Sir. Please close apps like Zoom or Meet, then tap Try again.",
-      steps:[],
-      spoken:"The microphone seems busy with another app, Sir. Please close it and tap Try again."
-    },
-    network: {
-      status:"Speech service offline", button:"Try again",
-      title:"Speech service could not be reached",
-      text:"Chrome sends your voice to its speech service, Sir, and it did not answer. Please check your internet connection, then tap Try again.",
-      steps:[],
-      spoken:"I could not reach the speech service, Sir. Please check your internet connection and tap Try again."
-    },
-    service: {
-      status:"Blocked", button:"Allow microphone",
-      title:"Speech service blocked",
-      text:"The browser blocked its speech service, Sir. Please allow the microphone for this site in Chrome or Edge, reload, and tap Allow microphone.",
-      steps:[
-        "Click the lock / tune icon at the left of the address bar.",
-        "Set Microphone to Allow.",
-        "Reload the page, then tap Allow microphone."
-      ],
-      spoken:"The speech service was blocked, Sir. Please allow the microphone in the site settings, reload, and tap Allow microphone."
-    }
+  var MIC = {
+    denied:{line:"Microphone blocked, Sir. Allow it in the browser site settings, then tap Allow.",btn:true,
+      spoken:"Microphone permission was denied, Sir. Please allow it in the browser site settings, then tap Allow microphone."},
+    embedded:{line:"This preview cannot use your microphone, Sir. Open JARVIS directly in Chrome or Edge.",btn:true,
+      spoken:"Sir, this preview cannot use your microphone. Please open JARVIS directly in Chrome or Edge, tap Talk, and allow the microphone."},
+    insecure:{line:"Microphone needs a secure HTTPS page, Sir. Open JARVIS over HTTPS in Chrome or Edge.",btn:false,
+      spoken:"The microphone needs a secure HTTPS page, Sir. Please open JARVIS over HTTPS in Chrome or Edge."},
+    unsupported:{line:"Voice needs Chrome or Edge, Sir. Please open JARVIS there.",btn:false,
+      spoken:"Voice is not supported in this browser, Sir. Chrome or Edge will do nicely."},
+    nomic:{line:"No microphone found, Sir. Connect one, then tap Try again.",btn:true,label:"Try again",
+      spoken:"I could not find a microphone, Sir. Please connect one, check your sound settings, and tap Try again."},
+    busy:{line:"Microphone is busy, Sir. Close other apps using it, then tap Try again.",btn:true,label:"Try again",
+      spoken:"The microphone seems busy with another app, Sir. Please close it and tap Try again."},
+    network:{line:"Speech service unreachable, Sir. Check your internet, then tap Try again.",btn:true,label:"Try again",
+      spoken:"I could not reach the speech service, Sir. Please check your internet connection and tap Try again."},
+    service:{line:"Speech service blocked, Sir. Allow the microphone in site settings, reload, then tap Allow.",btn:true,
+      spoken:"The speech service was blocked, Sir. Please allow the microphone in the site settings, reload, and tap Allow microphone."}
   };
-
-  function updateMicUI(){
-    $("micText").textContent = "Mic: " + micStatus.toLowerCase();
-    $("statMic").textContent = micStatus;
-    $("micDot").className = "dot" + (isListening ? " live" : ((SR && micStatus !== "Blocked" && micStatus !== "Blocked by preview") ? " on" : " off"));
+  function showMic(kind, speakIt){
+    var m = MIC[kind] || MIC.denied;
+    $("micLineText").textContent = m.line;
+    $("allowBtn").hidden = !m.btn;
+    $("allowBtn").textContent = m.label || "Allow microphone";
+    $("micLine").classList.add("show");
+    if(speakIt) speak(m.spoken);
   }
-  function updateConvUI(){
-    $("talkBtn").disabled = convOn || micRequesting;
-    $("talkBtnText").textContent = micRequesting ? "Waiting for permission…" : (convOn ? "Conversation on" : "Talk to JARVIS");
-    $("stopBtn").disabled = !convOn;
-    $("statConv").textContent = convOn ? "On" : "Off";
-    $("orbBtn").setAttribute("aria-label", convOn ? "JARVIS is in conversation. Tap to interrupt, or use Stop." : "Tap to talk to JARVIS");
-    updateMicUI();
-  }
-  function showMicHelp(kind){
-    var h = MIC_HELP[kind] || MIC_HELP.denied;
-    micStatus = h.status;
-    $("micHelpTitle").textContent = h.title;
-    $("micHelpText").textContent = h.text;
-    var ol = $("micHelpSteps");
-    ol.innerHTML = "";
-    (h.steps || []).forEach(function(step){
-      var li = document.createElement("li");
-      li.textContent = step;
-      ol.appendChild(li);
-    });
-    $("allowMicBtn").hidden = !h.button;
-    if(h.button) $("allowMicBtnText").textContent = h.button;
-    $("micHelp").hidden = false;
-    updateMicUI();
-  }
-  function hideMicHelp(){ $("micHelp").hidden = true; }
+  function hideMic(){ $("micLine").classList.remove("show"); }
   function micProblem(kind){
-    convOn = false;
-    convSession++;
-    isListening = false;
-    setState("ready");
-    showMicHelp(kind);
-    updateConvUI();
-    reply((MIC_HELP[kind] || MIC_HELP.denied).spoken);
+    convOn = false; convSession++; isListening = false;
+    setState("ready"); updateUI();
+    showMic(kind, true);
   }
   function micErrorKind(err){
     var n = err && err.name;
     if(n === "NotFoundError" || n === "DevicesNotFoundError" || n === "OverconstrainedError") return "nomic";
     if(n === "NotReadableError" || n === "TrackStartError" || n === "AbortError") return "busy";
     if(n === "SecurityError") return (micPolicyBlocked() || inIframe()) ? "embedded" : "insecure";
-    if(n === "NotAllowedError" || n === "PermissionDeniedError")
-      return micPolicyBlocked() ? "embedded" : "denied";
+    if(n === "NotAllowedError" || n === "PermissionDeniedError") return micPolicyBlocked() ? "embedded" : "denied";
     return micPolicyBlocked() ? "embedded" : "denied";
   }
-
+  function updateUI(){
+    $("talkBtn").hidden = convOn;
+    $("talkBtn").disabled = micRequesting;
+    $("talkText").textContent = micRequesting ? "Allow microphone…" : "Talk to JARVIS";
+    $("stopBtn").hidden = !convOn;
+    $("orbBtn").setAttribute("aria-label", convOn ? "JARVIS is talking with you. Tap to interrupt." : "Talk to JARVIS");
+  }
   function stopListening(){
     if(activeRec){
       activeRec.stopped = true;
+      if(activeRec.finalTimer) clearTimeout(activeRec.finalTimer);
       try{ activeRec.rec.stop(); }catch(e){}
       activeRec = null;
     }
     isListening = false;
   }
   function listenSoon(ms){
-    setTimeout(function(){
-      if(convOn && !isSpeaking && !activeRec) listen();
-    }, ms || 320);
+    setTimeout(function(){ if(convOn && !isSpeaking && !activeRec) listen(); }, ms || 350);
   }
   function handleSilence(){
     if(!convOn) return;
     silenceCount++;
-    if(silenceCount <= 3){
-      $("heardLine").textContent = "Still listening, Sir…";
-      listenSoon(650);
-    } else {
-      convOn = false;
-      convSession++;
-      updateConvUI();
+    if(silenceCount <= 3) listenSoon(650);
+    else {
+      convOn = false; convSession++; updateUI();
       reply("I could not hear you, Sir. Tap Talk to JARVIS when you are ready.");
     }
   }
   function listen(){
     if(!convOn || !SR || activeRec || isSpeaking) return;
     var rec = new SR();
-    var mine = {rec:rec, final:"", error:null, stopped:false};
+    var mine = {rec:rec, final:"", error:null, stopped:false, finalTimer:null};
     activeRec = mine;
     rec.lang = lang;
     rec.interimResults = true;
@@ -1560,63 +1154,56 @@
     rec.onstart = function(){
       if(activeRec !== mine) return;
       isListening = true;
-      micStatus = "Listening";
       setState("listening");
-      if(!$("heardLine").textContent) $("heardLine").textContent = "Listening, Sir…";
-      updateMicUI();
     };
     rec.onresult = function(e){
-      var interim = "";
-      for(var i=e.resultIndex;i<e.results.length;i++){
+      for(var i=e.resultIndex;i<e.results.length;i++)
         if(e.results[i].isFinal) mine.final += e.results[i][0].transcript;
-        else interim += e.results[i][0].transcript;
+      if(mine.final.trim()){
+        netErrCount = 0;
+        /* answer promptly instead of waiting for the browser to time out */
+        if(mine.finalTimer) clearTimeout(mine.finalTimer);
+        mine.finalTimer = setTimeout(function(){
+          if(activeRec === mine){ try{ rec.stop(); }catch(err){} }
+        }, 900);
       }
-      var showing = (mine.final || interim).trim();
-      if(showing){ netErrCount = 0; $("heardLine").textContent = "“" + showing + "”"; }
     };
     rec.onerror = function(e){
       mine.error = e.error;
       function fail(kind){
         mine.stopped = true;
+        if(mine.finalTimer) clearTimeout(mine.finalTimer);
         if(activeRec === mine) activeRec = null;
         isListening = false;
         micProblem(kind);
       }
-      if(e.error === "not-allowed"){
-        fail(micPolicyBlocked() ? "embedded" : "denied");
-      } else if(e.error === "service-not-allowed"){
-        fail((micPolicyBlocked() || inIframe()) ? "embedded" : "service");
-      } else if(e.error === "audio-capture"){
-        fail("nomic");
-      } else if(e.error === "network"){
+      if(e.error === "not-allowed") fail(micPolicyBlocked() ? "embedded" : "denied");
+      else if(e.error === "service-not-allowed") fail((micPolicyBlocked() || inIframe()) ? "embedded" : "service");
+      else if(e.error === "audio-capture") fail("nomic");
+      else if(e.error === "network"){
         netErrCount++;
         if(netErrCount >= 3) fail("network");
-        /* otherwise onend -> silence path retries listening */
       } else if(e.error === "language-not-supported" && lang !== "en-US"){
         mine.stopped = true;
         if(activeRec === mine) activeRec = null;
         isListening = false;
         lang = "en-US";
-        $("langEn").setAttribute("aria-pressed", "true");
-        $("langBn").setAttribute("aria-pressed", "false");
+        $("langEn").setAttribute("aria-pressed","true");
+        $("langBn").setAttribute("aria-pressed","false");
         reply("Bangla listening is not supported in this browser, Sir. Switching to English — I am listening.");
       }
-      /* "no-speech" / "aborted": onend handles them as silence */
     };
     rec.onend = function(){
+      if(mine.finalTimer) clearTimeout(mine.finalTimer);
       if(activeRec === mine) activeRec = null;
       isListening = false;
-      micStatus = SR ? "Ready" : "Unsupported";
-      updateMicUI();
       if(mine.stopped || !convOn) return;
       var said = mine.final.trim();
       if(said){
         silenceCount = 0;
         setState("thinking");
         handleUtterance(said);
-      } else {
-        handleSilence();
-      }
+      } else handleSilence();
     };
     try{ rec.start(); }
     catch(e){
@@ -1630,155 +1217,79 @@
     if(convOn || micRequesting) return;
     if(!window.isSecureContext){ micProblem("insecure"); return; }
     if(!SR || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
-      micProblem("unsupported");
-      return;
+      micProblem("unsupported"); return;
     }
-    /* Ask for the microphone FIRST, inside the tap, so the browser shows
-       its real Allow prompt. Only after permission is granted do we greet
-       and start speech recognition — recognition alone is blocked silently
-       in many browsers and previews when permission was never granted. */
-    micRequesting = true;
-    netErrCount = 0;
-    $("heardLine").textContent = "Waiting for microphone permission, Sir…";
-    updateConvUI();
+    micRequesting = true; netErrCount = 0; updateUI();
     navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
       stream.getTracks().forEach(function(t){ t.stop(); });
       micRequesting = false;
-      micGranted = true;
-      hideMicHelp();
-      micStatus = "Ready";
-      convOn = true;
-      convSession++;
-      silenceCount = 0;
-      awaitingSearch = null;
-      $("heardLine").textContent = "";
-      updateConvUI();
-      if(lang === "bn-BD"){
+      hideMic();
+      convOn = true; convSession++; silenceCount = 0; awaitingSearch = null;
+      updateUI();
+      if(lang === "bn-BD")
         reply("আসসালামু আলাইকুম, স্যার। জার্ভিস আপনার সেবায়। বলুন, আমি শুনছি।", {speakLang:"bn-BD"});
-      } else {
-        reply(greetingWord() + ", Sir. All systems are online. How may I assist you?");
-      }
+      else
+        reply(greetingWord() + ", Sir" + (userName ? " — good to hear from you, " + userName : "") +
+              ". All systems are online. How may I assist you?");
     }).catch(function(err){
-      micRequesting = false;
-      $("heardLine").textContent = "";
+      micRequesting = false; updateUI();
       micProblem(micErrorKind(err));
     });
   }
-  function endConversation(announce){
-    convOn = false;
-    convSession++;
-    speakToken++;                    /* invalidate any pending speech callback */
-    isSpeaking = false;
+  function endConversation(){
+    convOn = false; convSession++;
+    speakToken++; isSpeaking = false;
+    if(resumeTimer){ clearInterval(resumeTimer); resumeTimer = null; }
     if(window.speechSynthesis){ try{ speechSynthesis.cancel(); }catch(e){} }
     stopListening();
-    awaitingSearch = null;
-    pendingQA = null;
-    $("heardLine").textContent = "";
-    setState("ready");
-    micStatus = SR ? "Ready" : "Unsupported";
-    updateConvUI();
-    if(announce) addMsg("jarvis", "Conversation ended, Sir. Tap Talk to JARVIS whenever you need me.");
+    awaitingSearch = null; pendingQA = null;
+    setState("ready"); updateUI();
   }
 
-  /* ---------------- controls ---------------- */
   $("talkBtn").addEventListener("click", startConversation);
-  $("allowMicBtn").addEventListener("click", startConversation);
-  $("stopBtn").addEventListener("click", function(){ endConversation(true); });
+  $("allowBtn").addEventListener("click", startConversation);
+  $("stopBtn").addEventListener("click", endConversation);
   $("orbBtn").addEventListener("click", function(){
     if(!convOn){ startConversation(); return; }
     if(isSpeaking){
-      /* barge-in: stop JARVIS mid-sentence and listen */
-      speakToken++;
-      isSpeaking = false;
+      speakToken++; isSpeaking = false;
       if(window.speechSynthesis){ try{ speechSynthesis.cancel(); }catch(e){} }
-      $("heardLine").textContent = "Yes, Sir?";
       listenSoon(200);
-    } else if(!activeRec){
-      listenSoon(100);
-    }
+    } else if(!activeRec) listenSoon(100);
   });
-
-  function setVoice(on){
-    voiceOn = on;
-    $("voiceToggle").setAttribute("aria-pressed", String(on));
-    $("voiceDot").className = "dot" + (on ? " on" : "");
-    if(!on){
-      speakToken++;
-      isSpeaking = false;
-      if(window.speechSynthesis){ try{ speechSynthesis.cancel(); }catch(e){} }
-      if(convOn) listenSoon(250);
-      else setState("ready");
-    }
-  }
-  $("voiceToggle").addEventListener("click", function(){
-    setVoice(!voiceOn);
-    if(voiceOn) reply("Voice on, Sir.");
-  });
-
   function setLang(newLang){
     if(lang === newLang) return;
     lang = newLang;
     $("langEn").setAttribute("aria-pressed", String(lang === "en-US"));
     $("langBn").setAttribute("aria-pressed", String(lang === "bn-BD"));
-    if(lang === "bn-BD") reply("জি স্যার, এখন থেকে বাংলায় শুনছি। বলুন।", {speakLang:"bn-BD"});
-    else reply("English it is, Sir. I am listening.");
+    if(convOn){
+      stopListening();
+      if(lang === "bn-BD") reply("জি স্যার, এখন থেকে বাংলায় শুনছি। বলুন।", {speakLang:"bn-BD"});
+      else reply("English it is, Sir. I am listening.");
+    }
   }
   $("langEn").addEventListener("click", function(){ setLang("en-US"); });
   $("langBn").addEventListener("click", function(){ setLang("bn-BD"); });
-
-  $("fallbackForm").addEventListener("submit", function(e){
-    e.preventDefault();
-    var v = $("fallbackInput").value;
-    $("fallbackInput").value = "";
-    handleUtterance(v);
-  });
-  $("clearBtn").addEventListener("click", function(){
-    $("transcript").innerHTML = "";
-    reply("Conversation cleared, Sir. A fresh start.");
-  });
-
   document.addEventListener("keydown", function(e){
-    var tag = (e.target && e.target.tagName) || "";
-    var typing = tag === "INPUT" || tag === "TEXTAREA" || (e.target && e.target.isContentEditable);
-    if(e.key === "Escape" && convOn){ endConversation(true); return; }
-    if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k"){
-      e.preventDefault();
-      $("fallbackInput").focus();
-      return;
-    }
-    if(!typing && !e.ctrlKey && !e.metaKey && !e.altKey && e.key.toLowerCase() === "m"){
-      e.preventDefault();
-      if(convOn) endConversation(true); else startConversation();
-    }
+    if(e.key === "Escape" && convOn) endConversation();
   });
 
-  /* ---------------- opening line ---------------- */
-  if(!window.isSecureContext){
-    showMicHelp("insecure");
-  } else if(!SR){
-    showMicHelp("unsupported");
-  } else if(micPolicyBlocked()){
-    /* embedded preview that can never grant the mic: say so up front */
-    showMicHelp("embedded");
-  } else if(navigator.permissions && navigator.permissions.query){
+  if(!window.isSecureContext) showMic("insecure", false);
+  else if(!SR) showMic("unsupported", false);
+  else if(micPolicyBlocked()) showMic("embedded", false);
+  else if(navigator.permissions && navigator.permissions.query){
     try{
       navigator.permissions.query({name:"microphone"}).then(function(p){
-        function applyPerm(){
-          if(p.state === "granted"){
-            micGranted = true;
-            if(!convOn && !isListening){ micStatus = "Ready"; hideMicHelp(); updateMicUI(); }
-          } else if(p.state === "denied" && !convOn){
-            showMicHelp("denied");
-          }
+        function apply(){
+          if(p.state === "denied" && !convOn) showMic("denied", false);
+          else if(p.state === "granted" && !convOn) hideMic();
         }
-        applyPerm();
-        p.onchange = applyPerm;
+        apply(); p.onchange = apply;
       }).catch(function(){});
     }catch(e){}
   }
-  updateConvUI();
-  addMsg("jarvis", greetingWord() + ", Sir" + (userName ? " — good to see you, " + userName : "") +
-    ". Tap Talk to JARVIS and simply speak to me. No commands needed; I shall listen and reply.");
+  updateUI();
+  setState("ready");
 })();
 </script>
 </body>
